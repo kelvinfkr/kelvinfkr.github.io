@@ -12,9 +12,9 @@
     <li><span class="person-name">Yue Wu <em>武越</em></span><span class="person-role">Ph.D. student · 2025–</span></li>
     <li><span class="person-name">Zhaoran Feng <em>冯赵然</em></span><span class="person-role">SII Ph.D. student · 2025–</span></li>
     <li><span class="person-name">Zihao Yuan <em>袁梓豪</em></span><span class="person-role">SII Ph.D. student · 2025–</span></li>
-    <li><span class="person-name">Danru Yang <em>杨丹茹</em></span><span class="person-role">Student · Sep 2026–</span></li>
-    <li><span class="person-name">Baoyang Liu <em>刘宝杨</em></span><span class="person-role">Student · Sep 2026–</span></li>
-    <li><span class="person-name">Yingsong Zhang <em>张迎松</em></span><span class="person-role">Student · Sep 2026–</span></li>
+    <li><span class="person-name">Danru Yang <em>杨丹茹</em></span><span class="person-role">Ph.D. student · 2026–</span></li>
+    <li><span class="person-name">Baoyang Liu <em>刘宝杨</em></span><span class="person-role">Ph.D. student · 2026–</span></li>
+    <li><span class="person-name">Yingsong Zhang <em>张迎松</em></span><span class="person-role">Ph.D. student · 2026–</span></li>
     <li><span class="person-name">Xiaohan Xu <em>徐笑涵</em></span><span class="person-role">Postdoctoral researcher</span></li>
   </ul>
 </section>
