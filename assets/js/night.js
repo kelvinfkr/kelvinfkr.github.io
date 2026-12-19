@@ -38,7 +38,7 @@ search.setAttribute('aria-label','Search publications');
 const status=create('div','paper-count');
 status.setAttribute('role','status');
 list.before(tools,status);
-const venues=['All','ICLR','NeurIPS','Nature Communications','PNAS'].filter((v,i)=>!i||records.some(r=>r.venue.startsWith(v)));
+const venues=['All','ICLR','NeurIPS','PNAS','Nature Communications','Nature Reviews'].filter((v,i)=>!i||records.some(r=>r.venue.startsWith(v)));
 let filter=0;
 function updatePapers(){
   const query=search.value.trim().toLowerCase().split(/\s+/);
@@ -66,6 +66,20 @@ topButton.type='button';
 topButton.textContent='↑';
 topButton.setAttribute('aria-label','Back to top');
 topButton.onclick=()=>{window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});$('.masthead a').focus({preventScroll:true})};
+const nav=$('.masthead__menu');
+const mobile=create('nav','mobile-kf',nav);
+mobile.setAttribute('aria-label','Mobile navigation');
+const menu=document.createElement('details');
+const summary=create('summary','',menu);
+summary.textContent='Menu ☰';
+const links=create('div','',menu);
+for(const a of all('#site-nav a')){
+  const target=a.hash==='#ibr'||!a.hash?mobile:links;
+  if(a.textContent.trim())target.append(a.cloneNode(true));
+}
+mobile.append(menu);
+document.addEventListener('click',e=>{if(!summary.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{if(menu.open&&e.key==='Escape'){menu.open=false;summary.focus()}});
 const sections=all('.masthead a[href*="#"]').map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(pair=>pair[1]);
 function position(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);

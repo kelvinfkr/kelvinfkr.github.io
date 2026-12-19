@@ -39,6 +39,20 @@
 
     <article class="publication">
       <div class="publication-meta">
+        <span class="venue">Nature Reviews Electrical Engineering 2024</span>
+        <span>Perspective · Power systems</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/renewable-grid.svg" alt="Schematic of wind generation, grid transmission and storage in extreme weather">
+      </div>
+      <div class="publication-body">
+        <h3><a href="https://www.nature.com/articles/s44287-023-00003-8">Resilience of renewable power systems under climate risks</a></h3>
+        <p class="authors">Luo Xu, <strong>Kairui Feng</strong>, Ning Lin, A.T.D. Perera, H. Vincent Poor, Le Xie, Chuanyi Ji, X. Andy Sun, Qinglai Guo, Mark O’Malley</p>
+        <p>Examines how extreme weather affects power systems as they rely more on renewables, and explores ways to keep electricity flowing during climate extremes.</p>
+        <div class="publication-links"><a href="https://doi.org/10.1038/s44287-023-00003-8">Perspective · 1, 53–66 (2024) ↗</a></div>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
         <span class="venue">Nature Communications 2022</span>
         <span>Optimization &amp; Decision Making · AI4S</span>
         <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/grid.svg" alt="Schematic: Electricity network with alternate paths">
