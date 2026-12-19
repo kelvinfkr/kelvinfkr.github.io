@@ -21,7 +21,7 @@
       </div>
     </div>
     <div class="hero-profile">
-    <img src="/images/ry_profile.jpeg" alt="Kairui Feng">
+    <span class="portrait-frame"><img src="/images/ry_profile.jpeg" width="1280" height="1920" fetchpriority="high" alt="Kairui Feng"></span>
     <p><strong>Professor</strong> · Tongji University</p>
     <p class="hero-affiliation">National Key Laboratory of Autonomous Intelligent Unmanned Systems</p>
   </div>
