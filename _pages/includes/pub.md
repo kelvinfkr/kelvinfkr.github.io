@@ -7,11 +7,68 @@
     <a class="text-link" href="https://scholar.google.com/citations?user=4N5hE8YAAAAJ">All publications <span aria-hidden="true">↗</span></a>
   </div>
 
+  <p style="color:#536579;font-size:.82em">* Equal contribution　 · 　† Corresponding author</p>
   <div class="publication-list">
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">ICLR 2027</span>
+        <span>RNA · Structure prediction</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/rna.svg" alt="Schematic: RNA hairpin and paired bases">
+      </div>
+      <div class="publication-body">
+        <h3>ThermoToken: Thermodynamic Response-Conditioned Adaptation for RNA Secondary Structure Prediction under Family Shift</h3>
+        <p class="authors">Danru Yang, Zihao Yuan, Xue Li, Xinlei Sheng, <strong>Kairui Feng<sup>†</sup></strong></p>
+        <p>ThermoToken uses thermodynamic responses to adapt RNA secondary structure predictions across RNA families.</p>
+
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">ICLR 2027</span>
+        <span>Vision · Relighting</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/stage.svg" alt="Schematic: Light sources around a subject">
+      </div>
+      <div class="publication-body">
+        <h3>SimStage: Harnessing Video Diffusion for Consistent Virtual Light Stage Synthesis</h3>
+        <p class="authors">Baoyang Liu, Meilu Yuan, William Jing, <strong>Kairui Feng<sup>†</sup></strong>, Xuanhong Chen</p>
+        <p>SimStage uses video diffusion to synthesize a consistent sequence of lighting conditions for a virtual light stage.</p>
+
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">ICLR 2027</span>
+        <span>Robotics · Representation learning</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/robot.svg" alt="Schematic: Robot arm and target object">
+      </div>
+      <div class="publication-body">
+        <h3>Geometric Latent States for Spatially Aware Robot Manipulation</h3>
+        <p class="authors">TianYinchen, Jialin Liu, Chupeng Liu, Zihao Yuan, <strong>Kairui Feng</strong>, Jiacheng Dong, Nan Wang, Qiong Liu, You Yang, Guofeng Zhang, Haomin Liu</p>
+        <p>This work studies how geometric latent states help robots represent spatial relationships during manipulation.</p>
+
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">ICLR 2027</span>
+        <span>AI4S · Optimization</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/adapt.svg" alt="Schematic: Agents searching a design space">
+      </div>
+      <div class="publication-body">
+        <h3>ADAPT for Science: A Multi-Agent System for Self-Evolving Scientific Optimization</h3>
+        <p class="authors">Zhaoran Feng, Yuchen Ni, Jianan Liu, Lemao Liu, Dejing Dou, <strong>Kairui Feng<sup>†</sup></strong></p>
+        <p>ADAPT for Science uses multiple agents to revise optimization strategies as they search for scientific designs.</p>
+        <div class="publication-links"><a href="https://arxiv.org/abs/2610.30851">arXiv</a></div>
+      </div>
+    </article>
     <article class="publication publication--featured">
       <div class="publication-meta">
         <span class="venue">ICLR 2026</span>
         <span>RL · AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/limits.svg" alt="Schematic: A coarse mesh refined into smaller cells">
       </div>
       <div class="publication-body">
         <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f24272663fafadf87616f488e13f99d0-Abstract-Conference.html">On the Computational Limits of AI4S-RL: A Unified ε-N Analysis</a></h3>
@@ -28,6 +85,7 @@
       <div class="publication-meta">
         <span class="venue">NeurIPS 2026</span>
         <span>RL</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/valu.svg" alt="Schematic: Exploration paths branching from a common state">
       </div>
       <div class="publication-body">
         <h3>Value-Priced Uncertainty: A Family of PPO-Compatible Exploration Bonuses</h3>
@@ -40,6 +98,7 @@
       <div class="publication-meta">
         <span class="venue">PNAS 2025</span>
         <span>RL · Optimization &amp; Decision Making</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/coast.svg" alt="Schematic: Coastal defenses against rising water">
       </div>
       <div class="publication-body">
         <h3><a href="https://www.pnas.org/doi/10.1073/pnas.2402826122">Reinforcement learning–based adaptive strategies for climate change adaptation</a></h3>
@@ -53,6 +112,7 @@
       <div class="publication-meta">
         <span class="venue">NeurIPS 2026</span>
         <span>AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/blind.svg" alt="Schematic: Missing storm observations and projected track">
       </div>
       <div class="publication-body">
         <h3>Blind-Window Forecasting: Real-Time Benchmarking and Multimodal Reconstruction for Tropical Cyclones</h3>
@@ -65,6 +125,7 @@
       <div class="publication-meta">
         <span class="venue">NeurIPS 2026</span>
         <span>AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/phystc.svg" alt="Schematic: Cyclone circulation and trajectory">
       </div>
       <div class="publication-body">
         <h3>PhysTC: A Physics-Enhanced Dataset and Architecture for High-Precision Tropical Cyclone Forecasting</h3>
@@ -78,6 +139,7 @@
       <div class="publication-meta">
         <span class="venue">Nature Communications 2025</span>
         <span>AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/ida.svg" alt="Schematic: Tropical cyclone above an unlit city">
       </div>
       <div class="publication-body">
         <h3><a href="https://www.nature.com/articles/s41467-025-59737-8">Hurricane Ida's blackout–heatwave compound risk in a changing climate</a></h3>
@@ -91,6 +153,7 @@
       <div class="publication-meta">
         <span class="venue">Nature Communications 2022</span>
         <span>Optimization &amp; Decision Making · AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/grid.svg" alt="Schematic: Electricity network with alternate paths">
       </div>
       <div class="publication-body">
         <h3><a href="https://doi.org/10.1038/s41467-022-32018-4">Tropical cyclone–blackout–heatwave compound hazard resilience in a changing climate</a></h3>
@@ -104,6 +167,7 @@
       <div class="publication-meta">
         <span class="venue">NeurIPS 2022</span>
         <span>AI4S · Generative Models</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/rain.svg" alt="Schematic: Coarse and fine precipitation grids">
       </div>
       <div class="publication-body">
         <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/3fbf0c1ea0716c03dea93bb6be78dd6f-Paper-Conference.pdf">RainNet: A large-scale imagery dataset and benchmark for spatial precipitation downscaling</a></h3>
@@ -120,6 +184,7 @@
       <div class="publication-meta">
         <span class="venue">Nature Communications 2019</span>
         <span>AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/flood.svg" alt="Schematic: Coastal flood contours">
       </div>
       <div class="publication-body">
         <h3><a href="https://www.nature.com/articles/s41467-019-11755-z">Climate change exacerbates hurricane flood hazards along US Atlantic and Gulf Coasts in spatially varying patterns</a></h3>
@@ -133,6 +198,7 @@
       <div class="publication-meta">
         <span class="venue">Nature Communications 2019</span>
         <span>Optimization &amp; Decision Making</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/solar.svg" alt="Schematic: Wind turbine, solar panels and groundwater">
       </div>
       <div class="publication-body">
         <h3><a href="https://www.nature.com/articles/s41467-019-12810-5">Solar and wind energy enhances drought resilience and groundwater sustainability</a></h3>
@@ -146,6 +212,7 @@
       <div class="publication-meta">
         <span class="venue">NeurIPS 2026</span>
         <span>Generative Models</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/light.svg" alt="Schematic: Portrait under directional illumination">
       </div>
       <div class="publication-body">
         <h3>FaceProbe: Recovering HDR Environment Map via Masked Diffusion and Physical Preference</h3>
@@ -158,6 +225,7 @@
       <div class="publication-meta">
         <span class="venue">ICLR 2026</span>
         <span>Generative Models</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/avatar.svg" alt="Schematic: Three-dimensional head mesh">
       </div>
       <div class="publication-body">
         <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/4b00a351b41358965613c118e87dc28c-Abstract-Conference.html">FastAvatar: Towards Unified and Fast 3D Avatar Reconstruction with Large Gaussian Reconstruction Transformers</a></h3>

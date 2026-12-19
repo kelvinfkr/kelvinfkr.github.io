@@ -1,0 +1,13 @@
+#ibr-film{cursor:pointer;display:block;position:relative;width:100%;height:auto;min-height:0;overflow:hidden;padding:0;border:1px solid #385161;background:#081423;color:#fff;border-radius:14px;isolation:isolate;text-align:left}
+#projects #ibr-film{margin-top:22px}
+#ibr-film canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#ibr-film>span{position:absolute;inset:auto auto 5% 4%;display:flex;align-items:center;gap:9px;background:#041625ed;border:1px solid #8de6de80;border-radius:32px;padding:6px 14px 6px 6px;color:white;font:600 clamp(12px,1vw,15px) Arial,sans-serif;transition:transform .2s}
+#ibr-film b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#91ffdc;color:#002a31}
+#ibr-film time{font:12px monospace;color:#b1cfde}
+#ibr-film:hover>span,#ibr-film:focus-visible>span{transform:scale(1.04);border-color:#91ffdc}
+#ibr-screen{margin:auto;padding:0;border:0;width:min(96vw,1200px,158vh);max-width:none;max-height:none;background:transparent;overflow:visible}
+#ibr-screen::backdrop{background:#020713ed}
+#ibr-screen>div{position:relative;padding-top:42px}
+#ibr-screen button{position:absolute;right:0;top:0;color:white;line-height:36px;padding:0 10px;font-size:28px;background:none;cursor:pointer;border:none}
+#ibr-screen iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:none;background:#030919;margin:0}
+body:has(#ibr-screen[open]){overflow:hidden}

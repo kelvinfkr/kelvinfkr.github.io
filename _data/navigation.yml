@@ -1,5 +1,8 @@
 # main links links
 main:
+  - title: "IBR Lab"
+    url: "/#ibr"
+
   - title: "Research"
     url: "/#research"
 

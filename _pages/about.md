@@ -9,6 +9,9 @@ redirect_from:
   - /about.html
 ---
 
+<link rel="stylesheet" href="/IntrinsicBitsResearch/film.css">
+<link rel="stylesheet" href="/assets/css/ibr.css">
+
 {% include_relative includes/intro.md %}
 
 {% include_relative includes/pub.md %}

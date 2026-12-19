@@ -9,6 +9,8 @@
 <link rel="icon" href="IBR-Symbol.svg">
 <link rel="stylesheet" href="main.css">
 <script src="main.js" defer></script>
+<link rel="stylesheet" href="film.css">
+<script src="film-preview.js" defer></script>
 </head>
 <body>
 <header><nav>
@@ -32,7 +34,9 @@
 <div>
 <h2>QuantFirefly <em lang="zh">流萤</em></h2>
 <p data-zh="四款混合专家模型，覆盖 80B 和 122B 两种规模。长文版为上下文留出更多显存，推理版面向多步问题。">Four mixture-of-experts models in two sizes, 80B and 122B. The long-context variants reserve more memory for input. The reasoning variants tackle multi-step problems.</p>
-<div class="links"><a class="action" data-project href="https://kelvinfkr.github.io/IntrinsicBitsResearch-QuantFirefly/" data-zh="项目与短片　↗">Project &amp; film　↗</a><a data-zh="模型权重 ↗" href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly">Weights ↗</a><a data-zh="双语报告 ↗" href="https://kelvinfkr.github.io/IntrinsicBitsResearch-QuantFirefly/report.pdf?v=1219">Report ↗</a></div>
+<button type="button" id="ibr-film" aria-haspopup="dialog"><canvas id="ibr-film-canvas" aria-hidden="true" width="960" height="540"></canvas><span><b aria-hidden="true">▶</b> <span data-zh="播放短片">Watch film</span> <time datetime="PT108S">01:48</time></span></button>
+<dialog id="ibr-screen" aria-label="QuantFirefly · 流萤"><div><button type="button" aria-label="Close / 关闭">×</button><iframe title="QuantFirefly · 流萤" allow="autoplay; fullscreen" allowfullscreen></iframe></div></dialog>
+<div class="links"><a class="action" data-project href="https://kelvinfkr.github.io/IntrinsicBitsResearch-QuantFirefly/" data-zh="项目主页　↗">Project　↗</a><a data-zh="模型权重 ↗" href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly">Weights ↗</a><a data-zh="双语报告 ↗" href="https://kelvinfkr.github.io/IntrinsicBitsResearch-QuantFirefly/report.pdf?v=1219">Report ↗</a></div>
 </div>
 <div class="plot">
 <div class="cap"><b data-zh="单卡端到端吞吐">Single-GPU throughput</b><span>tok/s</span></div>
