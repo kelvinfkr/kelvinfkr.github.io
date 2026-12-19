@@ -69,6 +69,20 @@
     </article>
   </div>
 
+  <aside id="quantfirefly" aria-label="QuantFirefly" style="display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.6rem;margin:1.5rem 0;padding:1.35rem 1.55rem;background:#f2f8fe;border:1px solid #d6e6f4;border-radius:14px">
+    <div style="flex:1 1 22rem">
+      <p class="section-kicker" style="margin:0 0 .45rem"><a class="text-link" href="/IntrinsicBitsResearch/">INTRINSIC BITS RESEARCH ↗</a></p>
+      <h3 style="margin:0 0 .5rem"><a class="text-link" href="/IntrinsicBitsResearch-QuantFirefly/?lang=en">QuantFirefly · 流萤</a></h3>
+      <p style="margin:0;font-size:.92em">Our 80B and 122B models run on a single GPU. On one 48 GB RTX 4090, Q80 delivers 588.75 tokens/s end to end across 24 concurrent requests.</p>
+      <p lang="zh" style="margin:.45rem 0 0;font-size:.85em;color:#415b72">流萤系列将 80B 和 122B 混合专家模型部署到单张显卡上，覆盖长文阅读与多步推理。</p>
+    </div>
+    <div style="display:grid;gap:.55rem;font-size:.88em">
+      <a class="text-link" href="/IntrinsicBitsResearch-QuantFirefly/?lang=zh#bench">Benchmarks · 实测 ↗</a>
+      <a class="text-link" href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly">Models · 模型 ↗</a>
+      <a class="text-link" href="/IntrinsicBitsResearch-QuantFirefly/report.pdf?v=1219">Report · 报告 ↗</a>
+    </div>
+  </aside>
+
   <div class="system-loop" aria-labelledby="system-loop-title">
     <div class="system-loop__intro">
       <p class="section-kicker">CLOSED LOOP</p>

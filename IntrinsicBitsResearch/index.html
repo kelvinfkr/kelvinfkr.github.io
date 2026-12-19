@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c16">
+<title>Intrinsic Bits Research — IBR</title>
+<meta name="description" content="Model quantization and efficient inference. Explore QuantFirefly, our 80B and 122B single-GPU models. 模型量化与高效推理，探索流萤系列。">
+<link rel="icon" href="IBR-Symbol.svg">
+<link rel="stylesheet" href="main.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header><nav>
+<a href="#" class="brand"><img alt="Intrinsic Bits Research" src="IBR-Lockup.svg"></a>
+<a href="#projects" data-zh="项目">Projects</a><a href="#research" data-zh="研究方向">Research</a><a href="#people" data-zh="团队">People</a>
+<button id="lang">中文</button>
+</nav></header>
+<main>
+<section class="hero">
+<div class="lead">
+<small><i></i> IBR &nbsp; / &nbsp; <span data-zh="模型量化与高效推理">Quantization &amp; inference</span></small>
+<h1>Intrinsic<br>Bits <em>Research</em></h1>
+<p data-zh="大模型需要多少位才能保留推理能力？我们从权重、缓存和推理引擎入手，研究如何让一张显卡处理更长的输入、服务更多请求。">How many bits does a model need to reason? We study how to compress weights and caches so one GPU can handle longer inputs and more requests.</p>
+<div class="links"><a class="action" href="#projects" data-zh="探索项目　↓">Explore projects　↓</a><a href="https://huggingface.co/IntrinsicBitsResearch">Hugging Face ↗</a></div>
+</div>
+<div class="art"><canvas aria-hidden="true"></canvas><div class="levels"><span data-zh="量化示意">Quantization demo</span><button aria-pressed="false">2 bit</button><button aria-pressed="true">4 bit</button><button aria-pressed="false">8 bit</button></div></div>
+</section>
+<section id="projects">
+<small>01　/　<span data-zh="开源项目">Open projects</span></small>
+<div class="project">
+<div>
+<h2>QuantFirefly <em lang="zh">流萤</em></h2>
+<p data-zh="四款混合专家模型，覆盖 80B 和 122B 两种规模。长文版为上下文留出更多显存，推理版面向多步问题。">Four mixture-of-experts models in two sizes, 80B and 122B. The long-context variants reserve more memory for input. The reasoning variants tackle multi-step problems.</p>
+<div class="links"><a class="action" data-project href="https://kelvinfkr.github.io/IntrinsicBitsResearch-QuantFirefly/" data-zh="项目与短片　↗">Project &amp; film　↗</a><a data-zh="模型权重 ↗" href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly">Weights ↗</a><a data-zh="双语报告 ↗" href="https://kelvinfkr.github.io/IntrinsicBitsResearch-QuantFirefly/report.pdf?v=1219">Report ↗</a></div>
+</div>
+<div class="plot">
+<div class="cap"><b data-zh="单卡端到端吞吐">Single-GPU throughput</b><span>tok/s</span></div>
+<div class="bar"><b>Q80</b><div><i style="width:98.125%"></i></div><strong>588.75</strong><span>C24</span></div>
+<div class="bar"><b>Q80T</b><div><i style="width:95.532%"></i></div><strong>573.19</strong><span>C24</span></div>
+<div class="bar"><b>Q122</b><div><i style="width:67.922%"></i></div><strong>407.53</strong><span>C64</span></div>
+<div class="bar"><b>Q122T</b><div><i style="width:60.983%"></i></div><strong>365.90</strong><span>C48</span></div>
+<p data-zh="RTX 4090 48 GB · 1,024 输入 / 256 输出，含预填充。C 表示并发数。">RTX 4090 48 GB · 1,024 in / 256 out, including prefill. C denotes concurrency.</p>
+<a data-project href="https://kelvinfkr.github.io/IntrinsicBitsResearch-QuantFirefly/#bench" data-zh="探索交互图表 ↗">Interactive benchmarks ↗</a>
+</div>
+</div></section>
+<section id="research"><small>02　/　<span data-zh="研究方向">Research</span></small>
+<div class="topics">
+<article><h3 data-zh="模型量化">Model quantization</h3><p data-zh="在给定的显存预算下，哪些权重需要更高精度？我们在相同任务上对照量化模型与 BF16 基座的表现。">Which weights need more precision? We compare quantized models with their BF16 counterparts on the same tasks.</p></article>
+<article><h3 data-zh="长上下文">Long context</h3><p data-zh="模型能读入多少内容，又能从中找回多少信息？我们用检索测试和 13 项 RULER 任务评估长文表现。">How much of a long input can a model use? We measure retrieval and performance across 13 RULER tasks as inputs grow.</p></article>
+<article><h3 data-zh="单卡推理">Single-GPU inference</h3><p data-zh="如何在首词等待时间、吞吐和显存之间取舍？我们测试并发调度、KV 缓存精度和专家卸载。">How do latency and throughput change under a memory limit? We test request batching, KV precision and expert offloading.</p></article>
+</div></section>
+<section id="people"><small>03　/　<span data-zh="流萤项目团队">QuantFirefly contributors</span></small>
+<div class="people">
+<a href="https://kelvinfkr.github.io/"><img src="https://avatars.githubusercontent.com/u/10997923?v=4" alt="" loading="lazy"><span data-zh="冯恺睿 ↗">Kairui Feng ↗</span></a>
+<a href="https://github.com/maskyuanzh"><img src="https://avatars.githubusercontent.com/u/26538028?v=4" alt="" loading="lazy"><span data-zh="袁梓豪 ↗">Zihao Yuan ↗</span></a>
+<span data-zh="何斌">Bin He</span>
+</div>
+<p data-zh="同济大学 · 上海自主智能无人系统科学中心 · 上海创智学院">Tongji University · Shanghai Autonomous Intelligent Unmanned Systems Science Center · Shanghai Innovation Institute</p>
+</section>
+</main>
+<footer><span>© 2026 Intrinsic Bits Research</span><a href="#" data-zh="返回顶部 ↑">Back to top ↑</a></footer>
+</body></html>
