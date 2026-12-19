@@ -11,20 +11,10 @@
       <a class="hero-button" href="https://orcid.org/0000-0001-8978-2480">ORCID</a>
     </div>
   </div>
-  <div class="orbit-panel">
-    <div class="orbit-view" hidden>
-      <canvas id="field" width="740" height="540" aria-label="Interactive Lorenz attractor. Move the pointer or swipe to rotate."></canvas>
-      <div class="orbit-controls" role="group" aria-label="Animation">
-        <button type="button" data-scene="flow">Flow</button>
-        <button type="button" data-scene="orbit">Orbit</button>
-        <button type="button" data-scene="still">Still</button>
-      </div>
-    </div>
-    <div class="hero-profile">
+  <div class="hero-profile">
     <span class="portrait-frame"><img src="/images/ry_profile.jpeg" width="1280" height="1920" fetchpriority="high" alt="Kairui Feng"></span>
     <p><strong>Professor</strong> · Tongji University</p>
     <p class="hero-affiliation">National Key Laboratory of Autonomous Intelligent Unmanned Systems</p>
-  </div>
   </div>
 </section>
 

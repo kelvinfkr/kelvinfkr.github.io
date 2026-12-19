@@ -21,7 +21,7 @@ body{padding-bottom:0}
 #main .page__content .section-kicker{letter-spacing:.15em;font-size:13px!important}
 #main .page__content .section-kicker:before{content:"";display:inline-block;width:19px;border-top:1px solid;vertical-align:middle;margin-right:10px}
 #main .research-hero{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:3%;align-items:center;padding:clamp(24px,3.6vw,52px);border-radius:20px;border:1px solid #27353a;background:radial-gradient(ellipse at 83% 35%,#12272977,transparent 57%),linear-gradient(110deg,#10171b,#0a1014);box-shadow:none;isolation:isolate}
-.research-hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#91cab929 .8px,transparent .9px);background-size:20px 20px;mask-image:linear-gradient(90deg,transparent 20%,black);z-index:-1}
+.research-hero:after{content:"";position:absolute;inset:0;background:url("/assets/images/relief.svg") right center/auto 100% no-repeat;opacity:.18;mask-image:linear-gradient(90deg,transparent 36%,#000 78%);z-index:-1;pointer-events:none}
 #main .research-hero .hero-eyebrow{font-size:clamp(20px,2vw,27px)!important;letter-spacing:-.02em;font-weight:600;text-transform:none;color:var(--paper);margin:0 0 24px}
 .hero-eyebrow span{margin-left:10px;font-weight:400;font-size:.78em;color:var(--quiet)}
 #main .research-hero h1{font-size:clamp(30px,4.55vw,63px);line-height:1.08;letter-spacing:-.054em;text-wrap:balance}
@@ -32,15 +32,15 @@ body{padding-bottom:0}
 #main .hero-actions a.hero-button{color:var(--paper);border:1px solid #34434b;font-size:14px;font-weight:500;min-height:43px;border-radius:9px;padding:10px 15px;background:#121b20}
 #main .hero-actions a.hero-button--primary{color:#102823;background:var(--mint);border-color:var(--mint);font-weight:650}
 #main .hero-actions a.hero-button:hover{color:var(--mint);border-color:var(--mint);background:#152728}
-.orbit-panel{display:flex;flex-direction:column-reverse;min-width:0;width:100%;max-width:490px;justify-self:center}
-.orbit-view{width:min(100%,355px);margin:0 auto}
-#field{display:block;width:100%;height:auto;aspect-ratio:1.37;cursor:crosshair;touch-action:pan-y}
-.orbit-controls,.choices,.paper-tabs{display:flex;gap:5px;flex-wrap:wrap}
-.orbit-controls{justify-content:center}
-#main :is(.orbit-controls,.choices,.paper-tabs) button,.paper-search{cursor:pointer;background:transparent;color:var(--quiet);font:13px var(--mono);border:1px solid transparent;min-height:40px;border-radius:8px;padding:8px 13px;margin:0}
-#main :is(.orbit-controls,.choices,.paper-tabs) button:is(:hover,[aria-pressed=true]){color:var(--mint);background:#142725;border-color:#34544c}
-#main .hero-profile{--portrait:clamp(144px,13vw,180px);display:grid;grid-template-columns:var(--portrait) minmax(0,1fr);gap:8px 18px;align-items:center;max-width:100%;border:none;border-bottom:1px solid var(--edge);margin:0;padding:0 0 20px;border-radius:0;background:transparent;backdrop-filter:none}
-#main .portrait-frame{position:relative;display:block;overflow:hidden;grid-row:1/3;width:100%;aspect-ratio:9/10;border-radius:18px;box-shadow:0 0 0 1px #48605d}
+
+
+
+.choices,.paper-tabs{display:flex;gap:5px;flex-wrap:wrap}
+
+#main :is(.choices,.paper-tabs) button,.paper-search{cursor:pointer;background:transparent;color:var(--quiet);font:13px var(--mono);border:1px solid transparent;min-height:40px;border-radius:8px;padding:8px 13px;margin:0}
+#main :is(.choices,.paper-tabs) button:is(:hover,[aria-pressed=true]){color:var(--mint);background:#142725;border-color:#34544c}
+#main .hero-profile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-self:center;justify-items:center;width:min(100%,335px);max-width:none;gap:7px;align-items:center;padding:0;border:0;background:transparent;backdrop-filter:none;text-align:center}
+#main .portrait-frame{position:relative;display:block;overflow:hidden;width:min(86%,280px);margin-bottom:13px;aspect-ratio:9/10;border-radius:18px;box-shadow:0 0 0 1px #48605d}
 #main .hero-profile img{position:absolute;width:169.31%;max-width:none;height:auto;aspect-ratio:2/3;left:-35.71%;top:-18.57%;border:0;margin:0;border-radius:0}
 #main .hero-profile p:first-of-type{align-self:end}
 #main .hero-profile .hero-affiliation{align-self:start}
@@ -86,8 +86,10 @@ body{padding-bottom:0}
  #main .research-hero{grid-template-columns:1fr;gap:12px}
  #main .research-hero h1{font-size:clamp(26px,7.2vw,54px)}
 
- #main .hero-profile{margin:12px 0 0}
- .orbit-view{margin:auto;width:min(100%,340px)}
+ #main .hero-profile{grid-template-columns:var(--portrait,168px) 1fr;gap:7px 18px;max-width:520px;width:100%;text-align:left;justify-items:start;padding:22px 0 0;margin:12px 0 0;border-top:1px solid var(--edge);border-radius:0}
+ #main .portrait-frame{width:100%;grid-row:1/3;margin:0}
+ .research-hero:after{opacity:.09;mask-image:linear-gradient(transparent 50%,black)}
+
  #main #quantfirefly{grid-template-columns:1fr;gap:24px}
  #main input.paper-search{width:100%;font-size:16px}
  #main .paper-tabs button{font-size:12px;padding:9px 10px}
@@ -95,7 +97,7 @@ body{padding-bottom:0}
 @media(max-width:500px){
  #main .research-hero{padding:20px 16px}
  #main .hero-actions a.hero-button{padding:10px;font-size:13px}
- #main .hero-profile{--portrait:clamp(116px,34vw,156px);column-gap:14px}
+ #main .hero-profile{--portrait:clamp(116px,36vw,156px);column-gap:14px}
  #main .hero-profile p{overflow-wrap:anywhere}
  #main .hero-profile .hero-affiliation{font-size:12px!important}
  #main .publication-meta{display:grid;grid-template-columns:1fr 38%}
@@ -106,7 +108,7 @@ body{padding-bottom:0}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
-@media print{html,body,#main{background:white!important}#main .page__content *{background:transparent!important;color:black!important}#main .paper-tools,.orbit-view,.to-top,#ibr-film{display:none!important}}
+@media print{html,body,#main{background:white!important}#main .page__content *{background:transparent!important;color:black!important}#main .paper-tools,.to-top,#ibr-film{display:none!important}}
 .paper-count{font:13px var(--mono);color:var(--quiet);margin:0 0 14px}
 #main .paper-tools input{appearance:none}
 #main .research-hero h1::before{display:none}

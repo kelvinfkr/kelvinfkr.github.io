@@ -20,4 +20,4 @@ redirect_from:
 
 {% include_relative includes/resources.md %}
 
-<script src="{{ '/assets/js/night.js?v=3' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/night.js?v=5' | relative_url }}" defer></script>
