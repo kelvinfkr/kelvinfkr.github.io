@@ -11,6 +11,120 @@
   <div class="publication-list">
     <article class="publication">
       <div class="publication-meta">
+        <span class="venue">PNAS 2025</span>
+        <span>RL · Optimization &amp; Decision Making</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/coast.svg" alt="Schematic: Coastal defenses against rising water">
+      </div>
+      <div class="publication-body">
+        <h3><a href="https://www.pnas.org/doi/10.1073/pnas.2402826122">Reinforcement learning–based adaptive strategies for climate change adaptation</a></h3>
+        <p class="authors"><strong>Kairui Feng</strong>, Ning Lin, et al.</p>
+        <p>Uses reinforcement learning to coordinate protection, accommodation, and retreat under deep climate uncertainty, reducing coastal adaptation costs by up to 77%.</p>
+        <div class="publication-links"><a href="https://www.pnas.org/doi/10.1073/pnas.2402826122">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">Nature Communications 2025</span>
+        <span>AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/ida.svg" alt="Schematic: Tropical cyclone above an unlit city">
+      </div>
+      <div class="publication-body">
+        <h3><a href="https://www.nature.com/articles/s41467-025-59737-8">Hurricane Ida's blackout–heatwave compound risk in a changing climate</a></h3>
+        <p class="authors"><strong>Kairui Feng</strong>, Ning Lin, et al.</p>
+        <p>Shows how climate change amplifies compound blackout–heatwave risk and identifies the dominant physical drivers of future exposure.</p>
+        <div class="publication-links"><a href="https://www.nature.com/articles/s41467-025-59737-8">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">Nature Communications 2022</span>
+        <span>Optimization &amp; Decision Making · AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/grid.svg" alt="Schematic: Electricity network with alternate paths">
+      </div>
+      <div class="publication-body">
+        <h3><a href="https://doi.org/10.1038/s41467-022-32018-4">Tropical cyclone–blackout–heatwave compound hazard resilience in a changing climate</a></h3>
+        <p class="authors"><strong>Kairui Feng</strong>, Min Ouyang, Ning Lin</p>
+        <p>Develops a climate-aware power-system resilience model and identifies cost-effective infrastructure hardening strategies.</p>
+        <div class="publication-links"><a href="https://doi.org/10.1038/s41467-022-32018-4">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">Nature Communications 2019</span>
+        <span>AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/flood.svg" alt="Schematic: Coastal flood contours">
+      </div>
+      <div class="publication-body">
+        <h3><a href="https://www.nature.com/articles/s41467-019-11755-z">Climate change exacerbates hurricane flood hazards along US Atlantic and Gulf Coasts in spatially varying patterns</a></h3>
+        <p class="authors">Reza Marsooli, Ning Lin, Kerry Emanuel, <strong>Kairui Feng</strong></p>
+        <p>Quantifies how sea-level rise and changing tropical-cyclone climatology reshape hurricane flood hazards across the US Atlantic and Gulf Coasts.</p>
+        <div class="publication-links"><a href="https://www.nature.com/articles/s41467-019-11755-z">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">Nature Communications 2019</span>
+        <span>Optimization &amp; Decision Making</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/solar.svg" alt="Schematic: Wind turbine, solar panels and groundwater">
+      </div>
+      <div class="publication-body">
+        <h3><a href="https://www.nature.com/articles/s41467-019-12810-5">Solar and wind energy enhances drought resilience and groundwater sustainability</a></h3>
+        <p class="authors">Xiaogang He, <strong>Kairui Feng</strong><sup>*</sup>, Xiaoyuan Li, Amy B. Craft, Yoshihide Wada, Peter Burek, Eric F. Wood, Justin Sheffield</p>
+        <p>Shows how solar and wind deployment can improve drought resilience and groundwater sustainability by easing water–food–energy trade-offs.</p>
+        <div class="publication-links"><a href="https://www.nature.com/articles/s41467-019-12810-5">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="publication publication--featured">
+      <div class="publication-meta">
+        <span class="venue">ICLR 2026</span>
+        <span>RL · AI4S</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/limits.svg" alt="Schematic: A coarse mesh refined into smaller cells">
+      </div>
+      <div class="publication-body">
+        <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f24272663fafadf87616f488e13f99d0-Abstract-Conference.html">On the Computational Limits of AI4S-RL: A Unified ε-N Analysis</a></h3>
+        <p class="authors">Qili Shen<sup>*</sup>, <strong>Kairui Feng<sup>*†</sup></strong>, Ang He, Xuanhong Chen, Dake Zhang</p>
+        <p>Quantifies the minimum computational cost required for an AI4S surrogate to support reliable RL, connecting surrogate accuracy, physical resolution, and policy quality in one probabilistic framework.</p>
+        <div class="publication-links">
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/f24272663fafadf87616f488e13f99d0-Paper-Conference.pdf">Paper</a>
+          <a href="https://openreview.net/forum?id=BZnnIeeQox">OpenReview</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">NeurIPS 2026</span>
+        <span>RL</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/valu.svg" alt="Schematic: Exploration paths branching from a common state">
+      </div>
+      <div class="publication-body">
+        <h3>Value-Priced Uncertainty: A Family of PPO-Compatible Exploration Bonuses</h3>
+        <p class="authors">Qili Shen, Xuanhong Chen, Ang He, Dake Zhang, <strong>Kairui Feng</strong></p>
+        <p>Introduces VALU, a PPO exploration bonus that weighs transition uncertainty by its local effect on advantage estimates; evaluated across six MuJoCo continuous-control tasks.</p>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
+        <span class="venue">ICLR 2027</span>
+        <span>AI4S · Optimization</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/adapt.svg" alt="Schematic: Agents searching a design space">
+      </div>
+      <div class="publication-body">
+        <h3>ADAPT for Science: A Multi-Agent System for Self-Evolving Scientific Optimization</h3>
+        <p class="authors">Zhaoran Feng, Yuchen Ni, Jianan Liu, Lemao Liu, Dejing Dou, <strong>Kairui Feng<sup>†</sup></strong></p>
+        <p>ADAPT for Science uses multiple agents to revise optimization strategies as they search for scientific designs.</p>
+        <div class="publication-links"><a href="https://arxiv.org/abs/2610.30851">arXiv</a></div>
+      </div>
+    </article>
+
+    <article class="publication">
+      <div class="publication-meta">
         <span class="venue">ICLR 2027</span>
         <span>RNA · Structure prediction</span>
         <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/rna.svg" alt="Schematic: RNA hairpin and paired bases">
@@ -53,63 +167,6 @@
 
     <article class="publication">
       <div class="publication-meta">
-        <span class="venue">ICLR 2027</span>
-        <span>AI4S · Optimization</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/adapt.svg" alt="Schematic: Agents searching a design space">
-      </div>
-      <div class="publication-body">
-        <h3>ADAPT for Science: A Multi-Agent System for Self-Evolving Scientific Optimization</h3>
-        <p class="authors">Zhaoran Feng, Yuchen Ni, Jianan Liu, Lemao Liu, Dejing Dou, <strong>Kairui Feng<sup>†</sup></strong></p>
-        <p>ADAPT for Science uses multiple agents to revise optimization strategies as they search for scientific designs.</p>
-        <div class="publication-links"><a href="https://arxiv.org/abs/2610.30851">arXiv</a></div>
-      </div>
-    </article>
-    <article class="publication publication--featured">
-      <div class="publication-meta">
-        <span class="venue">ICLR 2026</span>
-        <span>RL · AI4S</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/limits.svg" alt="Schematic: A coarse mesh refined into smaller cells">
-      </div>
-      <div class="publication-body">
-        <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f24272663fafadf87616f488e13f99d0-Abstract-Conference.html">On the Computational Limits of AI4S-RL: A Unified ε-N Analysis</a></h3>
-        <p class="authors">Qili Shen<sup>*</sup>, <strong>Kairui Feng<sup>*†</sup></strong>, Ang He, Xuanhong Chen, Dake Zhang</p>
-        <p>Quantifies the minimum computational cost required for an AI4S surrogate to support reliable RL, connecting surrogate accuracy, physical resolution, and policy quality in one probabilistic framework.</p>
-        <div class="publication-links">
-          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/f24272663fafadf87616f488e13f99d0-Paper-Conference.pdf">Paper</a>
-          <a href="https://openreview.net/forum?id=BZnnIeeQox">OpenReview</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="publication">
-      <div class="publication-meta">
-        <span class="venue">NeurIPS 2026</span>
-        <span>RL</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/valu.svg" alt="Schematic: Exploration paths branching from a common state">
-      </div>
-      <div class="publication-body">
-        <h3>Value-Priced Uncertainty: A Family of PPO-Compatible Exploration Bonuses</h3>
-        <p class="authors">Qili Shen, Xuanhong Chen, Ang He, Dake Zhang, <strong>Kairui Feng</strong></p>
-        <p>Introduces VALU, a PPO exploration bonus that weighs transition uncertainty by its local effect on advantage estimates; evaluated across six MuJoCo continuous-control tasks.</p>
-      </div>
-    </article>
-
-    <article class="publication">
-      <div class="publication-meta">
-        <span class="venue">PNAS 2025</span>
-        <span>RL · Optimization &amp; Decision Making</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/coast.svg" alt="Schematic: Coastal defenses against rising water">
-      </div>
-      <div class="publication-body">
-        <h3><a href="https://www.pnas.org/doi/10.1073/pnas.2402826122">Reinforcement learning–based adaptive strategies for climate change adaptation</a></h3>
-        <p class="authors"><strong>Kairui Feng</strong>, Ning Lin, et al.</p>
-        <p>Uses reinforcement learning to coordinate protection, accommodation, and retreat under deep climate uncertainty, reducing coastal adaptation costs by up to 77%.</p>
-        <div class="publication-links"><a href="https://www.pnas.org/doi/10.1073/pnas.2402826122">Paper</a></div>
-      </div>
-    </article>
-
-    <article class="publication">
-      <div class="publication-meta">
         <span class="venue">NeurIPS 2026</span>
         <span>AI4S</span>
         <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/blind.svg" alt="Schematic: Missing storm observations and projected track">
@@ -137,29 +194,14 @@
 
     <article class="publication">
       <div class="publication-meta">
-        <span class="venue">Nature Communications 2025</span>
-        <span>AI4S</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/ida.svg" alt="Schematic: Tropical cyclone above an unlit city">
+        <span class="venue">NeurIPS 2026</span>
+        <span>Generative Models</span>
+        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/light.svg" alt="Schematic: Portrait under directional illumination">
       </div>
       <div class="publication-body">
-        <h3><a href="https://www.nature.com/articles/s41467-025-59737-8">Hurricane Ida's blackout–heatwave compound risk in a changing climate</a></h3>
-        <p class="authors"><strong>Kairui Feng</strong>, Ning Lin, et al.</p>
-        <p>Shows how climate change amplifies compound blackout–heatwave risk and identifies the dominant physical drivers of future exposure.</p>
-        <div class="publication-links"><a href="https://www.nature.com/articles/s41467-025-59737-8">Paper</a></div>
-      </div>
-    </article>
-
-    <article class="publication">
-      <div class="publication-meta">
-        <span class="venue">Nature Communications 2022</span>
-        <span>Optimization &amp; Decision Making · AI4S</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/grid.svg" alt="Schematic: Electricity network with alternate paths">
-      </div>
-      <div class="publication-body">
-        <h3><a href="https://doi.org/10.1038/s41467-022-32018-4">Tropical cyclone–blackout–heatwave compound hazard resilience in a changing climate</a></h3>
-        <p class="authors"><strong>Kairui Feng</strong>, Min Ouyang, Ning Lin</p>
-        <p>Develops a climate-aware power-system resilience model and identifies cost-effective infrastructure hardening strategies.</p>
-        <div class="publication-links"><a href="https://doi.org/10.1038/s41467-022-32018-4">Paper</a></div>
+        <h3>FaceProbe: Recovering HDR Environment Map via Masked Diffusion and Physical Preference</h3>
+        <p class="authors">Peng Zhao, William Jing, Juyan Ba, <strong>Kairui Feng<sup>†</sup></strong>, Xuanhong Chen</p>
+        <p>Recovers HDR environment maps from portraits through masked diffusion and relighting-based preference optimization, improving portrait relighting accuracy.</p>
       </div>
     </article>
 
@@ -177,47 +219,6 @@
           <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/3fbf0c1ea0716c03dea93bb6be78dd6f-Paper-Conference.pdf">Paper</a>
           <a href="https://github.com/neuralchen/RainNet">Code</a>
         </div>
-      </div>
-    </article>
-
-    <article class="publication">
-      <div class="publication-meta">
-        <span class="venue">Nature Communications 2019</span>
-        <span>AI4S</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/flood.svg" alt="Schematic: Coastal flood contours">
-      </div>
-      <div class="publication-body">
-        <h3><a href="https://www.nature.com/articles/s41467-019-11755-z">Climate change exacerbates hurricane flood hazards along US Atlantic and Gulf Coasts in spatially varying patterns</a></h3>
-        <p class="authors">Reza Marsooli, Ning Lin, Kerry Emanuel, <strong>Kairui Feng</strong></p>
-        <p>Quantifies how sea-level rise and changing tropical-cyclone climatology reshape hurricane flood hazards across the US Atlantic and Gulf Coasts.</p>
-        <div class="publication-links"><a href="https://www.nature.com/articles/s41467-019-11755-z">Paper</a></div>
-      </div>
-    </article>
-
-    <article class="publication">
-      <div class="publication-meta">
-        <span class="venue">Nature Communications 2019</span>
-        <span>Optimization &amp; Decision Making</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/solar.svg" alt="Schematic: Wind turbine, solar panels and groundwater">
-      </div>
-      <div class="publication-body">
-        <h3><a href="https://www.nature.com/articles/s41467-019-12810-5">Solar and wind energy enhances drought resilience and groundwater sustainability</a></h3>
-        <p class="authors">Xiaogang He, <strong>Kairui Feng</strong><sup>*</sup>, Xiaoyuan Li, Amy B. Craft, Yoshihide Wada, Peter Burek, Eric F. Wood, Justin Sheffield</p>
-        <p>Shows how solar and wind deployment can improve drought resilience and groundwater sustainability by easing water–food–energy trade-offs.</p>
-        <div class="publication-links"><a href="https://www.nature.com/articles/s41467-019-12810-5">Paper</a></div>
-      </div>
-    </article>
-
-    <article class="publication">
-      <div class="publication-meta">
-        <span class="venue">NeurIPS 2026</span>
-        <span>Generative Models</span>
-        <img class="paper-art" loading="lazy" width="216" height="120" src="/assets/images/paper-art/light.svg" alt="Schematic: Portrait under directional illumination">
-      </div>
-      <div class="publication-body">
-        <h3>FaceProbe: Recovering HDR Environment Map via Masked Diffusion and Physical Preference</h3>
-        <p class="authors">Peng Zhao, William Jing, Juyan Ba, <strong>Kairui Feng<sup>†</sup></strong>, Xuanhong Chen</p>
-        <p>Recovers HDR environment maps from portraits through masked diffusion and relighting-based preference optimization, improving portrait relighting accuracy.</p>
       </div>
     </article>
 
