@@ -9,8 +9,6 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="/IntrinsicBitsResearch/film.css">
-<link rel="stylesheet" href="/assets/css/ibr.css">
 
 {% include_relative includes/intro.md %}
 
@@ -22,4 +20,4 @@ redirect_from:
 
 {% include_relative includes/resources.md %}
 
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/night.js?v=1' | relative_url }}" defer></script>

@@ -1,15 +1,6 @@
 <section class="research-hero" aria-labelledby="hero-title">
-  <svg class="hero-constellation" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
-    <path class="constellation-line" d="M42 278 C132 186 181 232 254 154 S390 61 520 104" />
-    <path class="constellation-line constellation-line--secondary" d="M87 71 C170 118 205 79 286 126 S420 238 518 266" />
-    <path class="constellation-orbit" d="M147 244 C229 318 422 309 470 190 C519 69 355 30 237 73 C117 117 68 173 147 244 Z" />
-    <circle class="constellation-node constellation-node--one" cx="147" cy="244" r="6" />
-    <circle class="constellation-node constellation-node--two" cx="286" cy="126" r="7" />
-    <circle class="constellation-node constellation-node--three" cx="470" cy="190" r="5" />
-    <circle class="constellation-node constellation-node--four" cx="520" cy="104" r="8" />
-  </svg>
   <div class="hero-copy">
-    <p class="hero-eyebrow">KAIRUI FENG · 冯恺睿</p>
+    <p class="hero-eyebrow">Kairui Feng <span>冯恺睿</span></p>
     <h1 id="hero-title">Reinforcement learning<br><span>for the physical world.</span></h1>
     <p class="hero-lead">I build AI4S systems that move from scientific models and digital twins to reliable decisions on real machines.</p>
     <p class="hero-lead hero-lead-cn">让强化学习走出仿真，在真实科学与工程系统中产生可测量、可复现的效果。</p>
@@ -20,10 +11,20 @@
       <a class="hero-button" href="https://orcid.org/0000-0001-8978-2480">ORCID</a>
     </div>
   </div>
-  <div class="hero-profile">
+  <div class="orbit-panel">
+    <div class="orbit-view" hidden>
+      <canvas id="field" width="740" height="540" aria-label="Interactive Lorenz attractor. Move the pointer or swipe to rotate."></canvas>
+      <div class="orbit-controls" role="group" aria-label="Animation">
+        <button type="button" data-scene="flow">Flow</button>
+        <button type="button" data-scene="orbit">Orbit</button>
+        <button type="button" data-scene="still">Still</button>
+      </div>
+    </div>
+    <div class="hero-profile">
     <img src="/images/ry_profile.jpeg" alt="Kairui Feng">
-    <p><strong>Professor</strong><br>Tongji University</p>
+    <p><strong>Professor</strong> · Tongji University</p>
     <p class="hero-affiliation">National Key Laboratory of Autonomous Intelligent Unmanned Systems</p>
+  </div>
   </div>
 </section>
 
@@ -38,6 +39,12 @@
       <h3><a href="/IntrinsicBitsResearch-QuantFirefly/?lang=en">QuantFirefly <span>流萤</span></a></h3>
       <p>Four models for long documents and multi-step reasoning on a single GPU.</p>
       <p lang="zh">单卡运行 80B 和 122B 混合专家模型。Q80 在一张 48 GB RTX 4090 上，24 路并发端到端吞吐达 <strong>588.75 tok/s</strong>。</p>
+      <div class="rates" hidden>
+        <div class="choices" role="group" aria-label="Compare QuantFirefly models"></div>
+        <div class="reading" aria-live="polite"></div>
+        <div class="meter"><i></i></div>
+        <div class="protocol">RTX 4090 48 GB · 1,024 in / 256 out · incl. prefill</div>
+      </div>
       <div class="ibr-links"><a href="/IntrinsicBitsResearch-QuantFirefly/?lang=zh#bench">Benchmarks ↗</a><a href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly">Weights ↗</a><a href="/IntrinsicBitsResearch-QuantFirefly/report.pdf?v=1219">Report ↗</a></div>
     </div>
     <button type="button" id="ibr-film" aria-haspopup="dialog"><canvas id="ibr-film-canvas" aria-hidden="true" width="960" height="540"></canvas><span><b aria-hidden="true">▶</b> <span data-zh="播放短片">Watch film · 播放短片</span> <time datetime="PT108S">01:48</time></span></button>
