@@ -40,6 +40,46 @@
     <button type="button" id="ibr-film" aria-haspopup="dialog"><canvas id="ibr-film-canvas" aria-hidden="true" width="960" height="540"></canvas><span><b aria-hidden="true">▶</b> <span data-zh="播放短片">Watch film · 播放短片</span> <time datetime="PT108S">01:48</time></span></button>
 <dialog id="ibr-screen" aria-label="QuantFirefly · 流萤"><div><button type="button" aria-label="Close / 关闭">×</button><iframe title="QuantFirefly · 流萤" allow="autoplay; fullscreen" allowfullscreen></iframe></div></dialog>
   </div>
+  <style>
+    #ibr .qf-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 5%;margin-top:28px;padding-top:20px;border-top:1px solid var(--edge,#31414a)}
+    #ibr .qf-results table{display:table;width:100%;margin:0;border:0;border-collapse:collapse;background:transparent;font:13px/1.45 var(--mono,monospace);font-variant-numeric:tabular-nums}
+    #ibr .qf-results caption{text-align:left;padding:0 0 9px;font:600 15px/1.5 sans-serif;color:inherit}
+    #ibr .qf-results tr{background:transparent}
+    #ibr .qf-results :is(th,td){border:0;border-bottom:1px solid #ffffff12;text-align:right;padding:5px 0;background:transparent;color:var(--quiet,#b5c3ce);font-weight:400}
+    #ibr .qf-results tr>:first-child{text-align:left;font-family:sans-serif}
+    #ibr .qf-results tr>:nth-child(2){color:var(--mint,#8affd7);font-weight:600}
+    #ibr .qf-results small{display:block;font:12px/1.55 sans-serif;margin-top:9px;color:var(--quiet,#b5c3ce)}
+  </style>
+  <div class="qf-results">
+    <div>
+      <table>
+        <caption>Reasoning · 推理准确率</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Q122T</th><th scope="col">BF16</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">AIME</th><td>88.33%</td><td>83.33%</td></tr>
+          <tr><th scope="row">GPQA</th><td>82.32%</td><td>84.85%</td></tr>
+          <tr><th scope="row">MMLU-Pro</th><td>87.81%</td><td>87.91%</td></tr>
+          <tr><th scope="row">LiveCodeBench</th><td>64.29%</td><td>67.03%</td></tr>
+          <tr><th scope="row">Pooled</th><td>84.11%</td><td>84.66%</td></tr>
+        </tbody>
+      </table>
+      <small>1,441 matched questions · 同题逐题计分，Q122T 答对 1,212 题，比基座少 8 题。</small>
+    </div>
+    <div>
+      <table>
+        <caption>RULER · 长上下文</caption>
+        <thead><tr><th scope="col">Context</th><th scope="col">Q122</th><th scope="col">BF16</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">128K</th><td>85.77%</td><td>86.73%</td></tr>
+          <tr><th scope="row">256K</th><td>86.03%</td><td>89.10%</td></tr>
+          <tr><th scope="row">512K</th><td>72.82%</td><td>81.15%</td></tr>
+          <tr><th scope="row">832K</th><td>59.81%</td><td>69.62%</td></tr>
+          <tr><th scope="row">1.5M</th><td>53.14%</td><td>67.31%</td></tr>
+        </tbody>
+      </table>
+      <small>13-task mean · 13 项任务等权平均。自 512K 起，Q122 用单卡，BF16 用多卡。</small>
+    </div>
+  </div>
 </section>
 <script defer src="/IntrinsicBitsResearch/film-preview.js"></script>
 
