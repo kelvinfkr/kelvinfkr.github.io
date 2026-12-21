@@ -43,8 +43,12 @@
   <style>
     #ibr .qf-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 5%;margin-top:28px;padding-top:20px;border-top:1px solid var(--edge,#31414a)}
     #ibr .qf-results table{display:table;width:100%;margin:0;border:0;border-collapse:collapse;background:transparent;font:13px/1.45 var(--mono,monospace);font-variant-numeric:tabular-nums}
-    #ibr .qf-results caption{text-align:left;padding:0 0 9px;font:600 15px/1.5 sans-serif;color:inherit}
-    #ibr .qf-results tr{background:transparent}
+    #ibr .qf-results caption{text-align:left;padding:0 0 9px;font:600 15px/1.5 sans-serif;color:var(--paper,#dfe8ea)}
+    #ibr .qf-results :is(tbody,tr){background:transparent}
+    #ibr .qf-results thead{background:#162329;border:0}
+    #ibr .qf-results thead th{padding:7px 0;color:#b4c5cd;border-bottom:1px solid #283940}
+    #ibr .qf-results tr>:first-child{padding-left:9px}
+    #ibr .qf-results tr>:last-child{padding-right:9px}
     #ibr .qf-results :is(th,td){border:0;border-bottom:1px solid #ffffff12;text-align:right;padding:5px 0;background:transparent;color:var(--quiet,#b5c3ce);font-weight:400}
     #ibr .qf-results tr>:first-child{text-align:left;font-family:sans-serif}
     #ibr .qf-results tr>:nth-child(2){color:var(--mint,#8affd7);font-weight:600}
