@@ -1,47 +1,55 @@
 <section id="physical-gym" aria-labelledby="pg-title">
   <div class="pg-copy">
     <div class="pg-label">AI4S &nbsp; / &nbsp; PHYSICS &amp; CONTROL</div>
-    <h2 id="pg-title"><a href="/physical_gym/">Physical Gym</a></h2>
-    <p>From solving physical equations to learning control policies.</p>
-    <p lang="zh">从求解物理方程到训练控制策略，在仿真中检验每一步决策。</p>
-    <div class="pg-chapters" aria-label="Film chapters · 短片章节" role="group">
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=3#t=3" aria-haspopup="dialog"><time datetime="PT3S">00:03</time><span>数值计算</span><small>Numerical simulation</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=3#t=12" aria-haspopup="dialog"><time datetime="PT12S">00:12</time><span>数据同化</span><small>Data assimilation</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=3#t=21" aria-haspopup="dialog"><time datetime="PT21S">00:21</time><span>神经加速 PDE 求解</span><small>Neural PDE solvers</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=3#t=30" aria-haspopup="dialog"><time datetime="PT30S">00:30</time><span>最优控制</span><small>Optimal control</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=3#t=39" aria-haspopup="dialog"><time datetime="PT39S">00:39</time><span>强化学习</span><small>Reinforcement learning</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=3#t=48" aria-haspopup="dialog"><time datetime="PT48S">00:48</time><span>大飞机自动着陆</span><small>Autoland evaluation</small></a>
+    <h2 id="pg-title"><a href="/physical_gym_gallery/">Physical Gym</a></h2>
+    <p class="pg-hook" lang="zh">AI 会下围棋了。<span>托卡马克呢？</span></p>
+    <p lang="zh">在 5 大领域的 95 个场景中看控制策略如何改变结果。用 JAX 框架做物理模拟和数据同化，对比最优控制、有模型与无模型强化学习。</p>
+    <p lang="en">Explore 95 scenes. Try adaptive optics in JAX and compare model-based RL, model-free RL and optimal control.</p>
+    <a class="pg-film" href="/assets/physical-gym/Physical-Gym.mp4?v=4" data-portrait="/assets/physical-gym/Physical-Gym-Vertical.mp4?v=4" aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5Z"/></svg>
+      播放短片 · Play film <time datetime="PT72S">01:12</time>
+    </a>
+    <div class="pg-links">
+      <a href="/physical_gym_gallery/#gallery">场景库 · Gallery ↗</a>
+      <a href="https://github.com/kelvinfkr/physical_gym">框架源码 · GitHub ↗</a>
     </div>
-    <div class="pg-actions">
-      <a class="pg-film" href="/assets/physical-gym/Physical-Gym.mp4?v=3" aria-haspopup="dialog" aria-label="Play Physical Gym · 播放短片 01:00"><b aria-hidden="true">▶</b> 播放短片 <time datetime="PT60S">01:00</time></a>
-      <a href="/physical_gym/#gallery">场景画廊 · Gallery ↗</a>
-    </div>
+    <a class="pg-license" href="https://github.com/kelvinfkr/physical_gym/blob/main/LICENSE.zh.md">学术与研究许可 · Academic and Research License ↗</a>
   </div>
   <div class="pg-demo">
     <div class="pg-stage">
-      <img alt="" src="/physical_gym/img/cover/tokamak.webp" width="1600" height="900">
-      <canvas aria-hidden="true"></canvas>
-      <div class="pg-source">仿真回放</div>
-      <button class="pg-pause" hidden type="button" aria-label="暂停回放 · Pause">Ⅱ</button>
-      <div class="pg-caption">
-        <a class="pg-open" href="/physical_gym/tokamak.html?a=vs_open&amp;b=pid_wobble">托卡马克 · Tokamak ↗</a>
-        <div class="pg-metrics"></div>
-      </div>
+      <a class="pg-open" href="/physical_gym_gallery/tokamak.html?a=ctrl_pid&amp;b=ctrl_mpc&amp;theme=dark">
+        <img src="/assets/physical-gym/tokamak.webp" width="720" height="405" alt="">
+        <video muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+        <span class="pg-source">仿真回放 · SIMULATION</span>
+        <span class="pg-caption">托卡马克 · Tokamak ↗</span>
+      </a>
+      <button class="pg-pause" hidden type="button" aria-label="暂停预览 · Pause preview">Ⅱ</button>
     </div>
-    <div class="pg-scenes" role="group" aria-label="3D scenes · 切换三维场景">
-      <button data-shot="tokamak" type="button" aria-pressed="true"><img src="/physical_gym/img/cover/tokamak-t.webp" alt="">托卡马克</button>
-      <button data-shot="race" type="button" aria-pressed="false"><img src="/physical_gym/img/cover/race-t.webp" alt="">无人机竞速</button>
-      <button data-shot="rocket" type="button" aria-pressed="false"><img src="/physical_gym/img/cover/rocket-t.webp" alt="">火箭回收</button>
-      <button data-shot="battery" type="button" aria-pressed="false"><img src="/physical_gym/img/cover/battery-t.webp" alt="">电池快充</button>
-      <button data-shot="furnace" type="button" aria-pressed="false"><img src="/physical_gym/img/cover/furnace-t.webp" alt="">高炉</button>
+    <div class="pg-scenes" role="group" aria-label="切换场景 · Select a preview">
+      <a data-shot="tokamak" data-film="v720.3f709cdf.mp4" data-name="Tokamak" href="/physical_gym_gallery/tokamak.html?a=ctrl_pid&amp;b=ctrl_mpc&amp;theme=dark" aria-label="托卡马克 · Tokamak" aria-current="true"><img src="/assets/physical-gym/tokamak.webp" width="720" height="405" alt="">托卡马克</a>
+      <a data-shot="rocket_landing" data-film="v720.5176a15b.mp4" data-name="Rocket landing" href="/physical_gym_gallery/rocket_landing.html?a=early_burn&amp;b=late_burn" aria-label="火箭着陆 · Rocket landing"><img src="/assets/physical-gym/rocket_landing.webp" width="720" height="405" alt="">火箭着陆</a>
+      <a data-shot="windfarm_wake" data-film="v720.4f788acf.mp4" data-name="Wind farm" href="/physical_gym_gallery/#windfarm_wake" aria-label="风电场 · Wind farm"><img src="/assets/physical-gym/windfarm_wake.webp" width="720" height="405" alt="">风电场</a>
+      <a data-shot="building_fire" data-film="v720.5f89469b.mp4" data-name="Building fire" href="/physical_gym_gallery/building_fire.html?a=static_signs&amp;b=smoke_adaptive" aria-label="建筑火灾 · Building fire"><img src="/assets/physical-gym/building_fire.webp" width="720" height="405" alt="">建筑火灾</a>
     </div>
   </div>
+  <details class="pg-chapters">
+    <summary>短片章节 · Film chapters</summary>
+    <div>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4#t=0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time>场景库 <small>Gallery</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4#t=30" aria-haspopup="dialog"><time datetime="PT30S">00:30</time>物理模拟 <small>Physics simulation</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4#t=36" aria-haspopup="dialog"><time datetime="PT36S">00:36</time>数据同化 <small>Data assimilation</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4#t=42" aria-haspopup="dialog"><time datetime="PT42S">00:42</time>最优控制 <small>Optimal control</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4#t=48" aria-haspopup="dialog"><time datetime="PT48S">00:48</time>有模型与无模型强化学习 <small>Model-based &amp; model-free RL</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4#t=54" aria-haspopup="dialog"><time datetime="PT54S">00:54</time>神经代理模型 <small>Learned dynamics models</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4#t=60" aria-haspopup="dialog"><time datetime="PT60S">01:00</time>JAX 自适应光学 <small>Adaptive optics in JAX</small></a>
+    </div>
+  </details>
   <dialog aria-label="Physical Gym">
-    <button type="button" aria-label="Close / 关闭" autofocus>×</button>
-    <video controls playsinline preload="none" poster="/physical_gym/img/cover/tokamak.webp" aria-label="Physical Gym · 中英字幕"></video>
+    <div class="pg-tools">
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=4" target="_blank" rel="noopener">打开视频 · Open MP4 ↗</a>
+      <button type="button" aria-label="关闭 · Close" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="/assets/physical-gym/tokamak.webp" aria-label="Physical Gym · 中文字幕与原创音乐 · Chinese titles and original music"></video>
   </dialog>
 </section>
-<script type="importmap">
-{"imports":{"three":"/physical_gym/vendor/three/three.module.min.js","three/addons/":"/physical_gym/vendor/three/addons/"}}
-</script>
-<script defer src="/assets/physical-gym/player.js?v=2"></script>
+<script defer src="/assets/physical-gym/player.js?v=4"></script>
