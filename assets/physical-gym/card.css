@@ -46,12 +46,13 @@
   background: #03070e; border: 1px solid #314048; border-radius: 14px;
   color: #fff; overflow: hidden;
 }
-#physical-gym .pg-open :is(img,video), .pg-open::after {
+#physical-gym .pg-open :is(img,object), .pg-open::after {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; margin: 0; padding: 0; border: 0; border-radius: 0; pointer-events: none;
 }
-.pg-open video { opacity: 0; }
-.pg-open.playing video { opacity: 1; }
+.pg-open object { opacity: 0; }
+.pg-open object.ready { opacity: 1; }
+.pg-open object.ready + img { visibility: hidden; }
 .pg-open::after {
   content: '';
   background: linear-gradient(0deg,#02070ee8,transparent 35%,transparent 77%,#02070e99);
