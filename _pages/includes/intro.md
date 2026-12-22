@@ -18,6 +18,8 @@
   </div>
 </section>
 
+{% include physical-gym.html %}
+
 <section id="ibr" aria-labelledby="ibr-title">
   <div class="ibr-head">
     <h2 id="ibr-title"><a href="/IntrinsicBitsResearch/"><img src="/IntrinsicBitsResearch/IBR-Lockup.svg" alt="Intrinsic Bits Research"></a></h2>
