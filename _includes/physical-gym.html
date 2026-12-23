@@ -1,16 +1,29 @@
 <section id="physical-gym" aria-labelledby="pg-title">
   <div class="pg-copy">
-    <div class="pg-label">AI4S &nbsp; / &nbsp; PHYSICS &amp; CONTROL</div>
+    <div class="pg-label">GPU NATIVE &nbsp; / &nbsp; JAX</div>
     <h2 id="pg-title"><a href="/physical_gym_gallery/">Physical Gym</a></h2>
     <p class="pg-hook" lang="zh">托卡马克的控制慢了<span>半毫秒，会怎样？</span></p>
-    <p lang="zh">99 个物理场景，覆盖 5 个领域。用 JAX 做物理模拟、数据同化和最优控制。通过同一接口，把神经代理接入有模型和无模型强化学习基线。</p>
-    <p lang="en">Explore 99 physical scenarios across five domains. Run physics simulations, data assimilation and optimal control in JAX. A shared interface connects neural surrogates to model-based and model-free RL baselines.</p>
-    <a class="pg-film" href="/assets/physical-gym/Physical-Gym.mp4?v=99" data-portrait="/assets/physical-gym/Physical-Gym-Vertical.mp4?v=99" aria-haspopup="dialog">
+    <p lang="zh">5 个领域，99 个物理场景。GPU 原生的 JAX 框架支持物理模拟、数据同化和最优控制。神经代理可通过统一接口接入有模型和无模型强化学习基线。</p>
+    <p lang="en">Explore 99 physical scenarios across five domains. This GPU-native JAX framework combines simulation, data assimilation and optimal control. Neural surrogates share one interface for model-based and model-free RL.</p>
+    <div class="pg-speed">
+      <div class="pg-meter"><strong>6.64 亿</strong> 环境步/秒 <span lang="en">664M env steps/s</span></div>
+      <div>电池快充 · 单张 L40S · 65,536 个并行环境</div>
+      <div lang="en">Battery fast charging · 1 GPU · 65,536 environments</div>
+      <div>FP32 · 仅读取传感器数据 <span lang="en">/ Sensor readings only</span></div>
+    </div>
+    <div class="pg-launch">
+    <a class="pg-film" href="/assets/physical-gym/Physical-Gym.mp4?v=pg3" data-portrait="/assets/physical-gym/Physical-Gym-Vertical.mp4?v=pg3" aria-haspopup="dialog">
       <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5Z"/></svg>
       播放短片 · Play film <time datetime="PT90S">01:30</time>
     </a>
+    <select class="pg-quality" aria-label="播放清晰度 · Playback quality" hidden>
+      <option value="2160" selected>4K</option>
+      <option value="1080">1080p</option>
+      <option value="720">720p</option>
+    </select>
+    </div>
     <div class="pg-links">
-      <a href="/physical_gym_gallery/#gallery">场景库 · Gallery ↗</a>
+      <a href="/physical_gym_gallery/#all">场景库 · Gallery ↗</a>
       <a href="https://github.com/kelvinfkr/physical_gym">框架源码 · GitHub ↗</a>
     </div>
     <a class="pg-license" href="https://github.com/kelvinfkr/physical_gym/blob/main/LICENSE.zh.md">学术与研究许可 · Academic and Research License ↗</a>
@@ -31,27 +44,37 @@
       <a data-shot="building_fire" data-name="Building fire" href="/physical_gym_gallery/building_fire.html?a=static_signs&amp;b=smoke_adaptive" aria-label="建筑火灾 · Building fire"><img src="/assets/physical-gym/building_fire.webp?v=5" width="320" height="180" loading="lazy" alt="">建筑火灾</a>
     </div>
   </div>
+  <div class="pg-paper"><span>Physical Gym 论文 · Paper</span> Kairui Feng, Zihao Yuan, Bin He</div>
   <details class="pg-chapters">
     <summary>短片章节 · Film chapters</summary>
     <div>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time>托卡马克控制延迟 <small>A half-millisecond delay</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=11.75" aria-haspopup="dialog"><time datetime="PT11.75S">00:12</time>火箭着陆与平流层气球 <small>Rocket landing and stratospheric flight</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=20.5" aria-haspopup="dialog"><time datetime="PT20.5S">00:21</time>99 个物理场景 <small>99 physical scenarios</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=30.5" aria-haspopup="dialog"><time datetime="PT30.5S">00:31</time>电池快充与数据同化 <small>Fast charging and data assimilation</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=43.5" aria-haspopup="dialog"><time datetime="PT43.5S">00:44</time>用物理方程训练神经代理 <small>Physics-informed neural surrogates</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=50.5" aria-haspopup="dialog"><time datetime="PT50.5S">00:51</time>望远镜的千帧闭环实验 <small>Adaptive optics over 1,000 frames</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=62.5" aria-haspopup="dialog"><time datetime="PT62.5S">01:03</time>有模型与无模型强化学习 <small>Model-based and model-free RL</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=69.5" aria-haspopup="dialog"><time datetime="PT69.5S">01:10</time>最优控制与强化学习对比 <small>Optimal control vs. reinforcement learning</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=75.5" aria-haspopup="dialog"><time datetime="PT75.5S">01:16</time>下一次仿真放电 <small>The next simulated discharge</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99#t=82.5" aria-haspopup="dialog"><time datetime="PT82.5S">01:23</time>体验场景库与框架 <small>Explore the gallery and framework</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time>托卡马克控制延迟 <small>A half-millisecond delay</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=11.75" aria-haspopup="dialog"><time datetime="PT11.75S">00:12</time>火箭着陆与平流层气球 <small>Rocket landing and stratospheric flight</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=20.5" aria-haspopup="dialog"><time datetime="PT20.5S">00:21</time>99 个物理场景 <small>99 physical scenarios</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=30.5" aria-haspopup="dialog"><time datetime="PT30.5S">00:31</time>电池快充与数据同化 <small>Fast charging and data assimilation</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=43.5" aria-haspopup="dialog"><time datetime="PT43.5S">00:44</time>用物理方程训练神经代理 <small>Physics-informed neural surrogates</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=50.5" aria-haspopup="dialog"><time datetime="PT50.5S">00:51</time>望远镜的千帧闭环实验 <small>Adaptive optics over 1,000 frames</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=62.5" aria-haspopup="dialog"><time datetime="PT62.5S">01:03</time>有模型与无模型强化学习 <small>Model-based and model-free RL</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=69.5" aria-haspopup="dialog"><time datetime="PT69.5S">01:10</time>最优控制与强化学习对比 <small>Optimal control vs. reinforcement learning</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=75.5" aria-haspopup="dialog"><time datetime="PT75.5S">01:16</time>GPU 原生并行采样 <small>Single-GPU throughput</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=79.5" aria-haspopup="dialog"><time datetime="PT79.5S">01:20</time>下一次仿真放电 <small>The next simulated discharge</small></a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=82.5" aria-haspopup="dialog"><time datetime="PT82.5S">01:23</time>体验场景库与框架 <small>Explore the gallery and framework</small></a>
     </div>
   </details>
   <dialog aria-label="Physical Gym · 半毫秒之后">
     <div class="pg-tools">
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=99" target="_blank" rel="noopener">打开视频 · Open MP4 ↗</a>
+      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3" target="_blank" rel="noopener">720p MP4 ↗</a>
+      <label class="pg-pick"><span>清晰度 · Quality</span>
+        <select class="pg-quality" aria-label="清晰度 · Quality">
+          <option value="2160" selected>4K</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+        </select>
+      </label>
       <button type="button" aria-label="关闭 · Close" autofocus>×</button>
     </div>
+    <div class="pg-message" role="status" aria-live="polite"></div>
     <video controls playsinline preload="none" poster="/assets/physical-gym/tokamak.webp?v=5" aria-label="Physical Gym · 中文字幕与原创音乐 · Chinese titles and original music"></video>
   </dialog>
 </section>
-<script defer src="/assets/physical-gym/player.js?v=5"></script>
+<script defer src="/assets/physical-gym/player.js?v=pg3"></script>

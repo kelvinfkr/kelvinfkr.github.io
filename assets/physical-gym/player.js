@@ -92,33 +92,124 @@
   }
 
 
-  // Preserve direct MP4 links for browsers without dialog support and for modified clicks.
+  // MP4 remains the direct, script-free fallback. No playlists load before a click.
   if (!dialog.showModal) return;
+  const base = '/assets/physical-gym/';
   const direct = $('.pg-tools a');
-  const wide = film.href;
-  let start = 0;
-  function loadFilm(vertical) {
-    dialog.classList.toggle('pg-portrait', vertical);
-    const src = vertical ? new URL(film.dataset.portrait, location.href).href : wide;
-    direct.href = src + '#t=' + start;
-    if (player.src !== src) player.src = src;
-    player.currentTime = start;
-    player.play().catch(() => { /* Native controls remain available. */ });
+  const before = $('.pg-launch select');
+  const picker = $('.pg-tools select');
+  const message = $('.pg-message');
+  let hls, library, generation = 0, pending = null, vertical = false, notice;
+  const setQuality = value => { before.value = picker.value = value; };
+  const mp4 = () => vertical ? new URL(film.dataset.portrait, location.href).href : film.href;
+  const nativeHls = player.canPlayType('application/vnd.apple.mpegurl');
+  const loadLibrary = () => library ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = base + 'hls-1.6.15.light.min.js';
+    script.onload = () => window.Hls ? resolve(window.Hls) : reject();
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  function release() {
+    generation++;
+    if (pending) pending.abort();
+    pending = null;
+    clearTimeout(notice);
+    message.textContent = '';
+    if (hls) hls.destroy();
+    hls = null;
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
   }
+  let seekingTo = 0, resume = true, loading = false;
+  function loadFilm(quality, at, play, reason = '') {
+    release();
+    const run = generation;
+    pending = new AbortController();
+    const { signal } = pending;
+    loading = true;
+    seekingTo = at;
+    resume = play;
+    setQuality(quality);
+    const url = mp4();
+    direct.href = url + '#t=' + at;
+    if (reason) {
+      message.textContent = reason;
+      notice = setTimeout(() => { message.textContent = ''; }, 4500);
+    }
+    const current = () => generation === run && dialog.open;
+    const fail = () => {
+      if (!current()) return;
+      const time = loading ? at : player.currentTime;
+      const go = loading ? play : !player.paused;
+      if (quality === '720') {
+        message.textContent = '视频加载失败，请打开 MP4 重试。 / Try the MP4 link.';
+        clearTimeout(notice);
+        return;
+      }
+      const next = quality === '2160' ? '1080' : '720';
+      loadFilm(next, time, go, '已切换至 ' + next + 'p · Playing at ' + next + 'p');
+    };
+    player.addEventListener('error', () => { if (player.error) fail(); }, { signal });
+    player.addEventListener('loadedmetadata', () => {
+      if (current() && at > 0) player.currentTime = at;
+    }, { once: true, signal });
+    player.addEventListener('loadeddata', () => {
+      if (current()) loading = false;
+    }, { once: true, signal });
+    const start = () => {
+      if (play && current()) player.play().catch(() => { /* Keep native controls available. */ });
+    };
+    if (quality === '720') {
+      player.preload = 'auto';
+      player.src = url;
+      start();
+      return;
+    }
+    const list = base + 'film-v3/' + (vertical ? 'tall-' : 'wide-') + quality + '/index.m3u8';
+    if (nativeHls && (!window.MediaSource || /Apple/.test(navigator.vendor))) {
+      player.preload = 'auto';
+      player.src = list + '#t=' + at;
+      start();
+      return;
+    }
+    loadLibrary().then(Hls => {
+      if (!current()) return;
+      if (!Hls.isSupported()) {
+        if (!nativeHls) return fail();
+        player.preload = 'auto';
+        player.src = list + '#t=' + at;
+        start();
+        return;
+      }
+      hls = new Hls({ startPosition: at, maxBufferLength: 12, maxMaxBufferLength: 18,
+        backBufferLength: 12, maxBufferSize: 14 * 1024 * 1024, enableWorker: true });
+      hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) fail(); });
+      hls.loadSource(list);
+      hls.attachMedia(player);
+      start();
+    }).catch(fail);
+  }
+  before.hidden = false;
+  before.addEventListener('change', () => setQuality(before.value));
+  picker.addEventListener('change', () => {
+    const at = loading ? seekingTo : player.currentTime;
+    const play = loading ? resume : !player.paused;
+    loadFilm(picker.value, at, play);
+  });
   card.querySelectorAll('a[aria-haspopup="dialog"]').forEach(link => {
     link.addEventListener('click', e => {
       if (!plainClick(e)) return;
       e.preventDefault();
-      start = Number(link.hash.slice(3)) || 0;
+      vertical = portrait.matches;
+      dialog.classList.toggle('pg-portrait', vertical);
       dialog.showModal();
       sync();
-      loadFilm(portrait.matches);
+      loadFilm(before.value, Number(link.hash.slice(3)) || 0, true);
     });
-  });
-  player.addEventListener('error', () => {
-    if (dialog.open && dialog.classList.contains('pg-portrait')) loadFilm(false);
   });
   $('dialog button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { player.pause(); sync(); });
+  dialog.addEventListener('close', () => { release(); sync(); });
 })();
