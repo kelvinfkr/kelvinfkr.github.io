@@ -164,3 +164,9 @@ body:has(#physical-gym dialog[open]) { overflow: hidden; }
   #physical-gym .pg-launch .pg-film time { display: none; }
   #physical-gym .pg-speed { font-size: 12px; }
 }
+
+/* Film language selector */
+#physical-gym .pg-language-pick { display:flex; align-items:center; gap:8px; color:#e4edea; font-size:13px; margin:0; }
+#physical-gym .pg-language { width:auto; min-width:88px; height:44px; margin:0; padding:0 8px; background:#102329; color:#b9fbe9; color-scheme:dark; border:1px solid #447066; border-radius:9px; font:600 14px/1.2 system-ui,sans-serif; }
+#physical-gym .pg-tools .pg-language { min-width:140px; }
+@media(max-width:560px){ #physical-gym .pg-language-pick span { display:none; } #physical-gym .pg-language { min-width:78px; font-size:13px; } }
