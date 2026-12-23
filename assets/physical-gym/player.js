@@ -96,7 +96,7 @@
   if (!dialog.showModal) return;
   const base = '/assets/physical-gym/';
   const direct = $('.pg-tools a');
-  const before = $('.pg-launch select');
+  const before = $('.pg-launch .pg-quality');
   const picker = $('.pg-tools .pg-quality');
   const languagePickers = Array.from(card.querySelectorAll('.pg-language'));
   const message = $('.pg-message');
