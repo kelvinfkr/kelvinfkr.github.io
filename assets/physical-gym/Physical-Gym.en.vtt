@@ -1,0 +1,36 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.500
+What happens when tokamak control arrives half a millisecond too late?
+
+00:00:06.500 --> 00:00:11.750
+Physics does not wait. Control must act at the pace of the system.
+
+00:00:11.750 --> 00:00:20.500
+From rocket landing to stratospheric flight: one framework, many physical worlds.
+
+00:00:20.500 --> 00:00:30.500
+99 executable physical environments across five domains.
+
+00:00:30.500 --> 00:00:43.500
+GPU-native simulation meets data assimilation — connecting models, observations and decisions.
+
+00:00:43.500 --> 00:00:50.500
+Physics-informed neural surrogates accelerate the loop while preserving a common interface.
+
+00:00:50.500 --> 00:00:62.500
+Adaptive optics closes the loop over more than one thousand frames.
+
+00:00:62.500 --> 00:00:69.500
+Plug in model-based or model-free reinforcement learning baselines.
+
+00:00:69.500 --> 00:00:75.500
+Compare optimal control and reinforcement learning in the same environment.
+
+00:00:75.500 --> 00:00:79.500
+One L40S GPU. 65,536 parallel environments. 664 million environment steps per second.
+FP32 · Sensor readings only · Battery fast-charging benchmark.
+
+00:00:79.500 --> 00:00:90.000
+From high-fidelity physics to scalable learning.
+Explore Physical Gym — 99 scenarios, one open framework.
