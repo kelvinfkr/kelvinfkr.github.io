@@ -138,8 +138,27 @@
       message.textContent = reason;
       notice = setTimeout(() => { message.textContent = ''; }, 4500);
     }
+    // Show the title only over the opening fade, never on chapter jumps.
+    if (play && at < 0.92) {
+      const cover = new Image();
+      cover.alt = '';
+      cover.src = player.poster;
+      Object.assign(cover.style, { position:'absolute', pointerEvents:'none', margin:'0', width:'100%', left:'0', bottom:'0', height:'auto', borderRadius:'0' });
+      dialog.appendChild(cover);
+      signal.addEventListener('abort', () => cover.remove(), {once:true});
+      const update = () => {
+        if (signal.aborted) return;
+        const t = player.currentTime;
+        if (t >= 0.92) return cover.remove();
+        cover.style.opacity = Math.min(1, (0.92 - t) / 0.38);
+        if (!player.paused && cover.isConnected) requestAnimationFrame(update);
+      };
+      player.addEventListener('playing', update, {signal});
+      player.addEventListener('seeking', () => { if (player.currentTime >= .92) cover.remove(); }, {signal});
+    }
     const current = () => generation === run && dialog.open;
     const fail = () => {
+      dialog.querySelector('img')?.remove();
       if (!current()) return;
       const time = loading ? at : player.currentTime;
       const go = loading ? play : !player.paused;
@@ -203,6 +222,7 @@
       if (!plainClick(e)) return;
       e.preventDefault();
       vertical = portrait.matches;
+      player.poster = base + (vertical ? 'title-1.webp' : 'title-0.webp');
       $('video track[srclang="en"]').track.mode = 'showing';
       dialog.classList.toggle('pg-portrait', vertical);
       dialog.showModal();
