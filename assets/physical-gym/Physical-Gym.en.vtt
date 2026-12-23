@@ -1,36 +1,69 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.500
-What happens when tokamak control arrives half a millisecond too late?
+00:00:00.000 --> 00:00:05.250
+What if a tokamak controller reacts
+half a millisecond too late?
 
-00:00:06.500 --> 00:00:11.750
-Physics does not wait. Control must act at the pace of the system.
+00:00:05.250 --> 00:00:11.750
+With that delay, 16 of 32 simulations
+lost the plasma within 100 ms.
 
-00:00:11.750 --> 00:00:20.500
-From rocket landing to stratospheric flight: one framework, many physical worlds.
+00:00:11.750 --> 00:00:16.500
+The wind keeps changing.
+You can ignite the engine once. When?
 
-00:00:20.500 --> 00:00:30.500
-99 executable physical environments across five domains.
+00:00:16.500 --> 00:00:20.500
+The balloon can only change altitude.
+Can it find a wind to carry it home?
 
-00:00:30.500 --> 00:00:43.500
-GPU-native simulation meets data assimilation — connecting models, observations and decisions.
+00:00:20.500 --> 00:00:25.500
+Physical Gym brings GPU-native
+simulation and control to JAX.
+
+00:00:25.500 --> 00:00:30.500
+Explore 99 physical scenarios
+across five domains.
+
+00:00:30.500 --> 00:00:37.000
+Nearly identical battery readings
+can hide different lithium plating risks.
+
+00:00:37.000 --> 00:00:43.500
+Every four seconds, voltage and temperature
+readings update 64 digital twins.
 
 00:00:43.500 --> 00:00:50.500
-Physics-informed neural surrogates accelerate the loop while preserving a common interface.
+Train five neural surrogates by measuring
+how far predictions stray from physics.
 
-00:00:50.500 --> 00:00:62.500
-Adaptive optics closes the loop over more than one thousand frames.
+00:00:50.500 --> 00:00:56.000
+Every 2 ms, 60 electrodes reshape
+the telescope mirror to correct distortion.
 
-00:00:62.500 --> 00:00:69.500
-Plug in model-based or model-free reinforcement learning baselines.
+00:00:56.000 --> 00:00:59.000
+Run the surrogate and the analytic twin
+for 1,000 frames without a reset.
 
-00:00:69.500 --> 00:00:75.500
-Compare optimal control and reinforcement learning in the same environment.
+00:00:59.000 --> 00:01:02.500
+Median difference in final-frame
+wavefront RMS error: 0.55 nm.
 
-00:00:75.500 --> 00:00:79.500
-One L40S GPU. 65,536 parallel environments. 664 million environment steps per second.
-FP32 · Sensor readings only · Battery fast-charging benchmark.
+00:01:02.500 --> 00:01:09.500
+The same interface connects surrogates
+to model-based and model-free RL.
 
-00:00:79.500 --> 00:00:90.000
-From high-fidelity physics to scalable learning.
-Explore Physical Gym — 99 scenarios, one open framework.
+00:01:09.500 --> 00:01:15.500
+Compare optimal control and RL.
+Train on a twin, score in a separate simulator.
+
+00:01:15.500 --> 00:01:19.500
+Fast charging · 65,536 environments · One L40S
+664M steps/s · FP32 · Sensor readings only
+
+00:01:19.500 --> 00:01:22.500
+How would you control
+the next simulated discharge?
+
+00:01:22.500 --> 00:01:30.000
+Explore the gallery and try
+the Physical Gym framework.
