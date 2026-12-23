@@ -97,8 +97,21 @@
   const base = '/assets/physical-gym/';
   const direct = $('.pg-tools a');
   const before = $('.pg-launch select');
-  const picker = $('.pg-tools select');
+  const picker = $('.pg-tools .pg-quality');
+  const languagePickers = Array.from(card.querySelectorAll('.pg-language'));
   const message = $('.pg-message');
+  let filmLanguage = 'zh';
+  function setFilmLanguage(value) {
+    filmLanguage = value === 'en' ? 'en' : 'zh';
+    languagePickers.forEach(el => { el.value = filmLanguage; });
+    const applyTrack = () => {
+      const track = player.textTracks && player.textTracks[0];
+      if (track) track.mode = filmLanguage === 'en' ? 'showing' : 'disabled';
+    };
+    applyTrack();
+    player.addEventListener('loadedmetadata', applyTrack, { once: true });
+  }
+  languagePickers.forEach(el => el.addEventListener('change', () => setFilmLanguage(el.value)));
   let hls, library, generation = 0, pending = null, vertical = false, notice;
   const setQuality = value => { before.value = picker.value = value; };
   const mp4 = () => vertical ? new URL(film.dataset.portrait, location.href).href : film.href;
@@ -203,6 +216,7 @@
       if (!plainClick(e)) return;
       e.preventDefault();
       vertical = portrait.matches;
+      setFilmLanguage(filmLanguage);
       dialog.classList.toggle('pg-portrait', vertical);
       dialog.showModal();
       sync();
