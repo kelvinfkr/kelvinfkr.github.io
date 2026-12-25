@@ -27,23 +27,23 @@
   </div>
   <div id="quantfirefly">
     <div>
-      <div class="ibr-tag">MODEL SERIES　01　 /　 80B + 122B</div>
+      <div class="ibr-tag">MODEL SERIES　01　 /　 30B + 80B + 122B</div>
       <h3><a href="/IntrinsicBitsResearch-QuantFirefly/?lang=en">QuantFirefly <span>流萤</span></a></h3>
-      <p>Four models for long documents and multi-step reasoning on a single GPU.</p>
-      <p lang="zh">单卡运行 80B 和 122B 混合专家模型。Q80 在一张 48 GB RTX 4090 上，24 路并发端到端吞吐达 <strong>588.75 tok/s</strong>。</p>
+      <p>Six models (30B, 80B, 122B) for long documents, coding, and reasoning on a single GPU.</p>
+      <p lang="zh">单卡运行 30B、80B 与 122B 量化模型（含 Muse-Glimmer-1.5-30B EXL3 4.00/4.50-eb6）。Q80 在一张 48 GB RTX 4090 上，24 路并发端到端吞吐达 <strong>588.75 tok/s</strong>。</p>
       <div class="rates" hidden>
         <div class="choices" role="group" aria-label="Compare QuantFirefly models"></div>
         <div class="reading" aria-live="polite"></div>
         <div class="meter"><i></i></div>
         <div class="protocol">RTX 4090 48 GB · 1,024 in / 256 out · incl. prefill</div>
       </div>
-      <div class="ibr-links"><a href="/IntrinsicBitsResearch-QuantFirefly/?lang=zh#bench">Benchmarks ↗</a><a href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly">Weights ↗</a><a href="/IntrinsicBitsResearch-QuantFirefly/report.pdf?v=1219">Report ↗</a></div>
+      <div class="ibr-links"><a href="/IntrinsicBitsResearch-QuantFirefly/?lang=zh#bench">Benchmarks ↗</a><a href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly">Q80/Q122 ↗</a><a href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly-Muse-Glimmer-1.5-30B-EXL3-4.00-eb6">Muse 4.00 ↗</a><a href="https://huggingface.co/IntrinsicBitsResearch/QuantFirefly-Muse-Glimmer-1.5-30B-EXL3-4.50-eb6">Muse 4.50 ↗</a><a href="/IntrinsicBitsResearch-QuantFirefly/report.pdf?v=1219">Report ↗</a></div>
     </div>
     <button type="button" id="ibr-film" aria-haspopup="dialog"><canvas id="ibr-film-canvas" aria-hidden="true" width="960" height="540"></canvas><span><b aria-hidden="true">▶</b> <span data-zh="播放短片">Watch film · 播放短片</span> <time datetime="PT108S">01:48</time></span></button>
 <dialog id="ibr-screen" aria-label="QuantFirefly · 流萤"><div><button type="button" aria-label="Close / 关闭">×</button><iframe title="QuantFirefly · 流萤" allow="autoplay; fullscreen" allowfullscreen></iframe></div></dialog>
   </div>
   <style>
-    #ibr .qf-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 5%;margin-top:28px;padding-top:20px;border-top:1px solid var(--edge,#31414a)}
+    #ibr .qf-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 4%;margin-top:28px;padding-top:20px;border-top:1px solid var(--edge,#31414a)}
     #ibr .qf-results table{display:table;width:100%;margin:0;border:0;border-collapse:collapse;background:transparent;font:13px/1.45 var(--mono,monospace);font-variant-numeric:tabular-nums}
     #ibr .qf-results caption{text-align:left;padding:0 0 9px;font:600 15px/1.5 sans-serif;color:var(--paper,#dfe8ea)}
     #ibr .qf-results :is(tbody,tr){background:transparent}
@@ -84,6 +84,20 @@
         </tbody>
       </table>
       <small>13-task mean · 13 项任务等权平均。自 512K 起，Q122 用单卡，BF16 用多卡。</small>
+    </div>
+    <div>
+      <table>
+        <caption>Muse-1.5-30B · RTX 4090 24GB</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">4.00-eb6</th><th scope="col">4.50-eb6</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">LM Weights</th><td>13.62 GiB</td><td>15.08 GiB</td></tr>
+          <tr><th scope="row">MMLU-Pro 8K</th><td>81.43%</td><td>81.29%</td></tr>
+          <tr><th scope="row">LCB 16K / 32K</th><td>52.20 / 52.75%</td><td>58.79 / 52.20%</td></tr>
+          <tr><th scope="row">SWE-50 / TB10</th><td>35/50 · 6/10</td><td>32/50 · 6/10</td></tr>
+          <tr><th scope="row">128K DFlash-2</th><td>38.47 s · 18.79G</td><td>40.99 s · 20.09G</td></tr>
+        </tbody>
+      </table>
+      <small>Text-only eval (6b vision untested) · 4.00 仅 4090 限额 16GB 无桌面 OFF 探测。</small>
     </div>
   </div>
 </section>
