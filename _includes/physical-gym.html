@@ -3,24 +3,19 @@
     <div class="pg-label">GPU NATIVE &nbsp; / &nbsp; JAX</div>
     <h2 id="pg-title"><a href="/physical_gym_gallery/">Physical Gym</a></h2>
     <p class="pg-hook" lang="zh">托卡马克的控制慢了<span>半毫秒，会怎样？</span></p>
-    <p lang="zh">5 个领域，99 个物理场景。GPU 原生的 JAX 框架支持物理模拟、数据同化和最优控制。神经代理可通过统一接口接入有模型和无模型强化学习基线。</p>
-    <p lang="en">Explore 99 physical scenarios across five domains. This GPU-native JAX framework combines simulation, data assimilation and optimal control. Neural surrogates share one interface for model-based and model-free RL.</p>
+    <p lang="zh">从图纸建模，用实测数据校准，在设备投产前试出合适的控制方案。Physical Gym 用 GPU 原生 JAX 框架连接物理模拟、数据同化与最优控制。5 个领域、99 个物理场景，神经代理与物理模型共用接口，可接入有模型和无模型强化学习基线。</p>
+    <p lang="en">Build a model from a drawing. Calibrate it with measurements. Test the controller before deployment. Across 99 scenarios in five domains, this GPU-native JAX framework connects simulation, data assimilation and optimal control. Physics models and neural surrogates share an interface for model-based and model-free RL.</p>
     <div class="pg-speed">
-      <div class="pg-meter"><strong>6.64 亿</strong> 环境步/秒 <span lang="en">664M env steps/s</span></div>
+      <div class="pg-meter"><strong>3.82 亿</strong> 环境步/秒 <span lang="en">382M env steps/s</span></div>
       <div>电池快充 · 单张 L40S · 65,536 个并行环境</div>
       <div lang="en">Battery fast charging · 1 GPU · 65,536 environments</div>
       <div>FP32 · 仅读取传感器数据 <span lang="en">/ Sensor readings only</span></div>
     </div>
     <div class="pg-launch">
-    <a class="pg-film" href="/assets/physical-gym/Physical-Gym.mp4?v=pg3" data-portrait="/assets/physical-gym/Physical-Gym-Vertical.mp4?v=pg3" aria-haspopup="dialog">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5Z"/></svg>
-      播放短片 · Play film <time datetime="PT90S">01:30</time>
-    </a>
-    <select class="pg-quality" aria-label="播放清晰度 · Playback quality" hidden>
-      <option value="2160" selected>4K</option>
-      <option value="1080">1080p</option>
-      <option value="720">720p</option>
-    </select>
+      <a class="pg-film" href="/assets/physical-gym/film-v4/zh-480.mp4" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5Z"/></svg>
+        播放短片 · Play film <time datetime="PT142.5S">02:23</time>
+      </a>
     </div>
     <div class="pg-links">
       <a href="/physical_gym_gallery/#all">场景库 · Gallery ↗</a>
@@ -48,35 +43,49 @@
   <details class="pg-chapters">
     <summary>短片章节 · Film chapters</summary>
     <div>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time>托卡马克控制延迟 <small>A half-millisecond delay</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=11.75" aria-haspopup="dialog"><time datetime="PT11.75S">00:12</time>火箭着陆与平流层气球 <small>Rocket landing and stratospheric flight</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=20.5" aria-haspopup="dialog"><time datetime="PT20.5S">00:21</time>99 个物理场景 <small>99 physical scenarios</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=30.5" aria-haspopup="dialog"><time datetime="PT30.5S">00:31</time>电池快充与数据同化 <small>Fast charging and data assimilation</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=43.5" aria-haspopup="dialog"><time datetime="PT43.5S">00:44</time>用物理方程训练神经代理 <small>Physics-informed neural surrogates</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=50.5" aria-haspopup="dialog"><time datetime="PT50.5S">00:51</time>望远镜的千帧闭环实验 <small>Adaptive optics over 1,000 frames</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=62.5" aria-haspopup="dialog"><time datetime="PT62.5S">01:03</time>有模型与无模型强化学习 <small>Model-based and model-free RL</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=69.5" aria-haspopup="dialog"><time datetime="PT69.5S">01:10</time>最优控制与强化学习对比 <small>Optimal control vs. reinforcement learning</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=75.5" aria-haspopup="dialog"><time datetime="PT75.5S">01:16</time>GPU 原生并行采样 <small>Single-GPU throughput</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=79.5" aria-haspopup="dialog"><time datetime="PT79.5S">01:20</time>下一次仿真放电 <small>The next simulated discharge</small></a>
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3#t=82.5" aria-haspopup="dialog"><time datetime="PT82.5S">01:23</time>体验场景库与框架 <small>Explore the gallery and framework</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time>托卡马克装置的控制频率 <small lang="en">10,000 decisions per second</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=8.5" aria-haspopup="dialog"><time datetime="PT8.5S">00:09</time>半毫秒延迟的代价 <small lang="en">The cost of half a millisecond</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=15" aria-haspopup="dialog"><time datetime="PT15S">00:15</time>单晶硅的直径公差 <small lang="en">Silicon crystal tolerances</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=20" aria-haspopup="dialog"><time datetime="PT20S">00:20</time>同一炉硅，两套方案 <small lang="en">One melt, two controllers</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=27.5" aria-haspopup="dialog"><time datetime="PT27.5S">00:28</time>光学测径与拉速控制 <small lang="en">Optical feedback and pull speed</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=34.5" aria-haspopup="dialog"><time datetime="PT34.5S">00:35</time>单张 GPU 并行仿真 <small lang="en">Single-GPU throughput</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=43" aria-haspopup="dialog"><time datetime="PT43S">00:43</time>智能体读图建模 <small lang="en">From drawing to model</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=49" aria-haspopup="dialog"><time datetime="PT49S">00:49</time>编译电热耦合内核 <small lang="en">Compiling the electrothermal kernel</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=55" aria-haspopup="dialog"><time datetime="PT55S">00:55</time>实测校验换热模型 <small lang="en">Validating heat transfer</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=61" aria-haspopup="dialog"><time datetime="PT61S">01:01</time>三种模型，谁能预测下一步？ <small lang="en">Three models face a new input</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=73" aria-haspopup="dialog"><time datetime="PT73S">01:13</time>接入 PLC，读取温度 <small lang="en">Reading temperatures from a PLC</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=78" aria-haspopup="dialog"><time datetime="PT78S">01:18</time>测温有噪声，该修正多少？ <small lang="en">Updating the Kalman gain</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=83" aria-haspopup="dialog"><time datetime="PT83S">01:23</time>实测数据同化 <small lang="en">Assimilating measured data</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=87" aria-haspopup="dialog"><time datetime="PT87S">01:27</time>用知识梯度整定 PID <small lang="en">Tuning PID with knowledge gradient</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=91" aria-haspopup="dialog"><time datetime="PT91S">01:31</time>温控与抗扰动验证 <small lang="en">Disturbance recovery</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=97" aria-haspopup="dialog"><time datetime="PT97S">01:37</time>校准电池模型 <small lang="en">Battery model calibration</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=104" aria-haspopup="dialog"><time datetime="PT104S">01:44</time>100 微秒内的控制决策 <small lang="en">A 100 µs control budget</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=112" aria-haspopup="dialog"><time datetime="PT112S">01:52</time>论文图 6 至 10 <small lang="en">Paper figures 6–10</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=125" aria-haspopup="dialog"><time datetime="PT125S">02:05</time>五个领域，99 个物理场景 <small lang="en">99 scenarios across five domains</small></a>
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4#t=136.5" aria-haspopup="dialog"><time datetime="PT136.5S">02:17</time>面向 AI 原生制造的算控一体平台 <small lang="en">AI-native manufacturing</small></a>
     </div>
   </details>
-  <dialog aria-label="Physical Gym · 半毫秒之后">
+  <dialog aria-label="Physical Gym · 在设备投产前选好控制方案">
     <div class="pg-tools">
-      <a href="/assets/physical-gym/Physical-Gym.mp4?v=pg3" target="_blank" rel="noopener">720p MP4 ↗</a>
-      <label class="pg-pick"><span>清晰度 · Quality</span>
-        <select class="pg-quality" aria-label="清晰度 · Quality">
+      <a href="/assets/physical-gym/film-v4/zh-480.mp4" target="_blank" rel="noopener" title="480p MP4" aria-label="打开 480p 视频 · Open 480p MP4">MP4 ↗</a>
+      <div class="pg-pick">
+        <select class="pg-quality" id="pg-language" aria-label="影片语言 · Film language">
+          <option value="zh" selected>中文</option>
+          <option value="en">English</option>
+        </select>
+        <select class="pg-quality" id="pg-resolution" aria-label="清晰度 · Quality">
           <option value="2160" selected>4K</option>
           <option value="1080">1080p</option>
           <option value="720">720p</option>
+          <option value="480">480p</option>
         </select>
-      </label>
+      </div>
       <button type="button" aria-label="关闭 · Close" autofocus>×</button>
     </div>
     <div class="pg-message" role="status" aria-live="polite"></div>
     <video controls playsinline preload="none" aria-label="Physical Gym promotional film">
-      <track default kind="subtitles" srclang="en" label="English" src="/assets/physical-gym/Physical-Gym.en.vtt?v=cc2">
+      <track default kind="subtitles" srclang="en" label="English" src="/assets/physical-gym/film-v4/en.vtt">
     </video>
   </dialog>
 </section>
-<script defer src="/assets/physical-gym/player.js?v=cc3"></script>
+<script defer src="/assets/physical-gym/player.js?v=film4"></script>

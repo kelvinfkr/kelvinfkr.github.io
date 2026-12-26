@@ -5,8 +5,6 @@
   const $ = selector => card.querySelector(selector);
   const dialog = $('dialog');
   const player = $('dialog video');
-  const film = $('.pg-film');
-  const portrait = matchMedia('(max-width: 800px) and (orientation: portrait)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pause = $('.pg-pause');
   const scene = $('.pg-open');
@@ -91,17 +89,17 @@
     sync();
   }
 
-
   // MP4 remains the direct, script-free fallback. No playlists load before a click.
   if (!dialog.showModal) return;
   const base = '/assets/physical-gym/';
+  const folder = base + 'film-v4/';
   const direct = $('.pg-tools a');
-  const before = $('.pg-launch .pg-quality');
-  const picker = $('.pg-tools .pg-quality');
+  const language = $('#pg-language');
+  const picker = $('#pg-resolution');
+  const subtitles = $('video track');
   const message = $('.pg-message');
-  let hls, library, generation = 0, pending = null, vertical = false, notice;
-  const setQuality = value => { before.value = picker.value = value; };
-  const mp4 = () => vertical ? new URL(film.dataset.portrait, location.href).href : film.href;
+  let hls, library, pending, notice, currentLanguage;
+  let englishCaptions = true;
   const nativeHls = player.canPlayType('application/vnd.apple.mpegurl');
   const loadLibrary = () => library ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -111,65 +109,55 @@
     document.head.append(script);
   });
   function release() {
-    generation++;
-    if (pending) pending.abort();
+    pending?.abort();
     pending = null;
     clearTimeout(notice);
     message.textContent = '';
-    if (hls) hls.destroy();
+    hls?.destroy();
     hls = null;
     player.pause();
     player.removeAttribute('src');
     player.load();
   }
+
+  // Keep the requested timestamp even when another change arrives before metadata.
   let seekingTo = 0, resume = true, loading = false;
-  function loadFilm(quality, at, play, reason = '') {
+  const position = () => loading ? seekingTo : player.currentTime;
+  const playing = () => loading ? resume : !player.paused;
+  function loadFilm(at, play, useMP4 = false, reason = '') {
+    if (currentLanguage === 'zh') englishCaptions = subtitles.track.mode === 'showing';
     release();
-    const run = generation;
     pending = new AbortController();
     const { signal } = pending;
+    const current = () => !signal.aborted && dialog.open;
     loading = true;
     seekingTo = at;
     resume = play;
-    setQuality(quality);
-    const url = mp4();
-    direct.href = url + '#t=' + at;
+    const lang = currentLanguage = language.value;
+    const quality = picker.value;
+    const mp4 = folder + lang + '-480.mp4';
+    const list = folder + lang + '-' + quality + '/index.m3u8';
+    direct.href = mp4 + '#t=' + at;
+    player.lang = lang;
+    const captions = lang === 'zh' && englishCaptions;
+    subtitles.default = captions;
+    subtitles.track.mode = captions ? 'showing' : 'disabled';
     if (reason) {
       message.textContent = reason;
-      notice = setTimeout(() => { message.textContent = ''; }, 4500);
+      notice = setTimeout(() => { message.textContent = ''; }, 4000);
     }
-    // Show the title only over the opening fade, never on chapter jumps.
-    if (play && at < 0.92) {
-      const cover = new Image();
-      cover.alt = '';
-      cover.src = player.poster;
-      Object.assign(cover.style, { position:'absolute', pointerEvents:'none', margin:'0', width:'100%', left:'0', bottom:'0', height:'auto', borderRadius:'0' });
-      dialog.appendChild(cover);
-      signal.addEventListener('abort', () => cover.remove(), {once:true});
-      const update = () => {
-        if (signal.aborted) return;
-        const t = player.currentTime;
-        if (t >= 0.92) return cover.remove();
-        cover.style.opacity = Math.min(1, (0.92 - t) / 0.38);
-        if (!player.paused && cover.isConnected) requestAnimationFrame(update);
-      };
-      player.addEventListener('playing', update, {signal});
-      player.addEventListener('seeking', () => { if (player.currentTime >= .92) cover.remove(); }, {signal});
-    }
-    const current = () => generation === run && dialog.open;
-    const fail = () => {
-      dialog.querySelector('img')?.remove();
+    function fail() {
       if (!current()) return;
-      const time = loading ? at : player.currentTime;
-      const go = loading ? play : !player.paused;
-      if (quality === '720') {
-        message.textContent = '视频加载失败，请打开 MP4 重试。 / Try the MP4 link.';
+      if (useMP4 || quality === '480') {
         clearTimeout(notice);
+        message.textContent = '视频加载失败，请打开 MP4 重试。 / Try the MP4 link.';
         return;
       }
-      const next = quality === '2160' ? '1080' : '720';
-      loadFilm(next, time, go, '已切换至 ' + next + 'p · Playing at ' + next + 'p');
-    };
+      const next = quality === '2160' ? '1080' : quality === '1080' ? '720' : '480';
+      picker.value = next;
+      loadFilm(position(), playing(), quality === '720',
+        quality === '720' ? '' : '已切换至 ' + next + 'p · Playing at ' + next + 'p');
+    }
     player.addEventListener('error', () => { if (player.error) fail(); }, { signal });
     player.addEventListener('loadedmetadata', () => {
       if (current() && at > 0) player.currentTime = at;
@@ -177,57 +165,45 @@
     player.addEventListener('loadeddata', () => {
       if (current()) loading = false;
     }, { once: true, signal });
-    const start = () => {
-      if (play && current()) player.play().catch(() => { /* Keep native controls available. */ });
-    };
-    if (quality === '720') {
-      player.preload = 'auto';
-      player.src = url;
-      start();
-      return;
+    function start() {
+      if (play && current()) player.play().catch(() => { /* Native play stays available. */ });
     }
-    const list = base + 'film-v3/' + (vertical ? 'tall-' : 'wide-') + quality + '/index.m3u8';
-    if (nativeHls && (!window.MediaSource || /Apple/.test(navigator.vendor))) {
+    function native(url) {
       player.preload = 'auto';
-      player.src = list + '#t=' + at;
+      player.src = url + '#t=' + at;
       start();
-      return;
     }
+    function fallback() {
+      if (!current()) return;
+      if (nativeHls) return native(list);
+      picker.value = '480';
+      loadFilm(at, play, true, '已切换至 480p · Playing at 480p');
+    }
+    if (useMP4 || quality === '480') return native(mp4);
+    if (nativeHls && (!window.MediaSource || /Apple/.test(navigator.vendor))) return native(list);
     loadLibrary().then(Hls => {
       if (!current()) return;
-      if (!Hls.isSupported()) {
-        if (!nativeHls) return fail();
-        player.preload = 'auto';
-        player.src = list + '#t=' + at;
-        start();
-        return;
-      }
+      if (!Hls.isSupported()) return fallback();
       hls = new Hls({ startPosition: at, maxBufferLength: 12, maxMaxBufferLength: 18,
         backBufferLength: 12, maxBufferSize: 14 * 1024 * 1024, enableWorker: true });
       hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) fail(); });
       hls.loadSource(list);
       hls.attachMedia(player);
       start();
-    }).catch(fail);
+    }).catch(fallback);
   }
-  before.hidden = false;
-  before.addEventListener('change', () => setQuality(before.value));
-  picker.addEventListener('change', () => {
-    const at = loading ? seekingTo : player.currentTime;
-    const play = loading ? resume : !player.paused;
-    loadFilm(picker.value, at, play);
-  });
+  [picker, language].forEach(control => control.addEventListener('change', () => {
+    loadFilm(position(), playing());
+  }));
+  direct.addEventListener('click', () => { direct.hash = 't=' + position(); });
   card.querySelectorAll('a[aria-haspopup="dialog"]').forEach(link => {
     link.addEventListener('click', e => {
       if (!plainClick(e)) return;
       e.preventDefault();
-      vertical = portrait.matches;
-      player.poster = base + (vertical ? 'title-1.webp' : 'title-0.webp');
-      $('video track[srclang="en"]').track.mode = 'showing';
-      dialog.classList.toggle('pg-portrait', vertical);
+      player.poster = folder + 'cover.jpg';
       dialog.showModal();
       sync();
-      loadFilm(before.value, Number(link.hash.slice(3)) || 0, true);
+      loadFilm(Number(link.hash.slice(3)) || 0, true);
     });
   });
   $('dialog button').addEventListener('click', () => dialog.close());
