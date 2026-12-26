@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.050 line:0 size:60% align:center
+10,000 decisions a second
+to keep the plasma stable.
+
+00:00:03.200 --> 00:00:06.100 line:0 size:60% align:center
+What if a command arrives
+half a millisecond late?
+
+00:00:06.400 --> 00:00:08.150 line:0 size:60% align:center
+32 simulations per delay.
+
+00:00:08.250 --> 00:00:10.200 line:0 size:60% align:center
+At 0.5 ms, 16 of 32 shots fail.
+
+00:00:11.200 --> 00:00:13.900 line:0 size:60% align:center
+Grow a 306 mm silicon crystal.
+Stay within ±3 mm.
+
+00:00:14.150 --> 00:00:18.350 line:0 size:60% align:center
+One melt. Two controllers.
+Which stays within tolerance?
+
+00:00:18.650 --> 00:00:20.750 line:0 size:60% align:center
+Measure diameter.
+Adjust pull speed.
+
+00:00:20.850 --> 00:00:23.350 line:0 size:60% align:center
+Error at one hour falls
+from 18.61 to 1.77 mm.
+
+00:00:23.650 --> 00:00:25.400 line:0 size:60% align:center
+One GPU runs the whole loop.
+
+00:00:25.500 --> 00:00:28.100 line:0 size:60% align:center
+382M environment steps/s
+on a single L40S.
+
+00:00:28.400 --> 00:00:30.550 line:0 size:60% align:center
+An AI agent reads the drawing.
+
+00:00:30.650 --> 00:00:32.600 line:0 size:60% align:center
+Two heaters. Two sensors.
+
+00:00:32.850 --> 00:00:34.700 line:0 size:60% align:center
+Heat one side. Both warm up.
+
+00:00:34.800 --> 00:00:36.650 line:0 size:60% align:center
+Compile the
+electrothermal model.
+
+00:00:36.900 --> 00:00:40.050 line:0 size:60% align:center
+Three models fit the first
+300 seconds of sensor data.
+
+00:00:40.150 --> 00:00:43.150 line:0 size:60% align:center
+Change the input from 50%
+to 80%, then to 10%.
+
+00:00:43.250 --> 00:00:45.600 line:0 size:60% align:center
+The pulse-width model
+predicts best.
+
+00:00:45.900 --> 00:00:49.100 line:0 size:60% align:center
+Connect the PLC.
+Read both temperature sensors.
+
+00:00:49.400 --> 00:00:52.850 line:0 size:60% align:center
+The Kalman gain sets the weight
+of each new measurement.
+
+00:00:53.150 --> 00:00:56.100 line:0 size:60% align:center
+Estimate core temperature
+from 3 min of data.
+
+00:00:56.400 --> 00:00:59.600 line:0 size:60% align:center
+Knowledge gradient selects
+the next PID gains.
+
+00:00:59.850 --> 00:01:02.050 line:0 size:60% align:center
+Within 0.2°C of target
+in 69 seconds.
+
+00:01:02.150 --> 00:01:04.600 line:0 size:60% align:center
+Recovery after a 5°C drop
+takes 42 seconds.
+
+00:01:04.900 --> 00:01:07.200 line:0 size:60% align:center
+Precompute the feedback gains.
+
+00:01:07.300 --> 00:01:10.300 line:0 size:60% align:center
+Set 18 coil voltages.
+Mean GPU time is 91 µs.
+
+00:01:25.000 --> 00:01:27.900 line:0 size:60% align:center
+Five domains. 99 scenarios.
+
+00:01:34.500 --> 00:01:37.000 line:0 size:60% align:center
+Choose a controller
+before commissioning.
+
+00:01:37.100 --> 00:01:39.850 line:0 size:60% align:center
+Test accuracy, safety limits
+and response time.
+
+00:01:40.400 --> 00:01:44.300 line:0 size:60% align:center
+Simulation and control
+for AI-native manufacturing.

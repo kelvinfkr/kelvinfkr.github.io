@@ -92,7 +92,7 @@
   // MP4 remains the direct, script-free fallback. No playlists load before a click.
   if (!dialog.showModal) return;
   const base = '/assets/physical-gym/';
-  const folder = base + 'film-v4/';
+  const folder = base + 'film-v5/';
   const direct = $('.pg-tools a');
   const language = $('#pg-language');
   const picker = $('#pg-resolution');
@@ -100,6 +100,7 @@
   const message = $('.pg-message');
   let hls, library, pending, notice, currentLanguage;
   let englishCaptions = true;
+  const mobilePortrait = matchMedia('(max-width: 800px) and (orientation: portrait)');
   const nativeHls = player.canPlayType('application/vnd.apple.mpegurl');
   const loadLibrary = () => library ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -135,10 +136,15 @@
     resume = play;
     const lang = currentLanguage = language.value;
     const quality = picker.value;
-    const mp4 = folder + lang + '-480.mp4';
-    const list = folder + lang + '-' + quality + '/index.m3u8';
+    const vertical = mobilePortrait.matches;
+    dialog.classList.toggle('pg-portrait', vertical);
+    const stream = lang + (vertical ? '-v' : '');
+    const mp4 = folder + stream + '-480.mp4';
+    const list = folder + stream + '-' + quality + '/index.m3u8';
     direct.href = mp4 + '#t=' + at;
     player.lang = lang;
+    player.poster = folder + (vertical ? 'cover-' + lang + '-vertical.jpg'
+      : lang === 'en' ? 'cover-en.jpg' : 'cover.jpg');
     const captions = lang === 'zh' && englishCaptions;
     subtitles.default = captions;
     subtitles.track.mode = captions ? 'showing' : 'disabled';
@@ -192,6 +198,10 @@
       start();
     }).catch(fallback);
   }
+  mobilePortrait.addEventListener?.('change', () => {
+    if (!dialog.open || document.fullscreenElement || player.webkitDisplayingFullscreen) return;
+    loadFilm(position(), playing());
+  });
   [picker, language].forEach(control => control.addEventListener('change', () => {
     loadFilm(position(), playing());
   }));
@@ -200,7 +210,6 @@
     link.addEventListener('click', e => {
       if (!plainClick(e)) return;
       e.preventDefault();
-      player.poster = folder + 'cover.jpg';
       dialog.showModal();
       sync();
       loadFilm(Number(link.hash.slice(3)) || 0, true);
