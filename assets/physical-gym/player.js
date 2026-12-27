@@ -11,11 +11,46 @@
   const shots = Array.from(card.querySelectorAll('[data-shot]'));
   const plainClick = e => !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
   const stage = $('.pg-stage');
-  let view, svg, index = 0, visible = false;
+  let view, index = 0, visible = false;
   let paused = reduced.matches || Boolean(navigator.connection?.saveData);
   let remaining = 8000, started = 0, timer = 0;
 
-  // Only one same-origin SVG is live. Its own timeline stops with the carousel.
+  // One Gallery clip at a time. A local poster also works offline or on a slow connection.
+  const running = () => visible && !paused && !document.hidden && !dialog.open;
+  const next = () => select((index + 1) % shots.length);
+  function scheduleNext(ms) {
+    clearTimeout(timer);
+    remaining = ms;
+    started = performance.now();
+    timer = setTimeout(next, ms);
+  }
+
+  async function loadPreview(node, id) {
+    const folder = '/physical_gym_gallery/films/' + id + '/';
+    try {
+      const response = await fetch(folder + 'film.json');
+      if (!response.ok || node !== view) return;
+      const film = await response.json();
+      const clip = film.files.video.find(v => !v.portrait && v.height === 720 && v.src.endsWith('.mp4'));
+      if (!clip || node !== view) return;
+      node.addEventListener('playing', () => {
+        if (node !== view || !running()) return;
+        node.classList.add('ready');
+        // Advance on the last frame, with a timeout in case playback stalls.
+        if (Number.isFinite(node.duration))
+          scheduleNext((node.duration - node.currentTime) * 1000 + 2000);
+      });
+      node.addEventListener('ended', () => {
+        if (node === view && running()) next();
+      });
+      node.addEventListener('error', () => node.classList.remove('ready'));
+      node.preload = 'none';
+      node.src = folder + clip.src;
+      if (running()) await node.play();
+    } catch {
+      // The poster and timed scene switch also work without the Gallery server.
+    }
+  }
   function sync() {
     const show = visible && !document.hidden && !dialog.open;
     pause.hidden = false;
@@ -26,41 +61,40 @@
       remaining = Math.max(0, remaining - (performance.now() - started));
       timer = 0;
     }
-    if (show && !view) {
-      const node = document.createElement('object');
-      node.type = 'image/svg+xml';
-      node.tabIndex = -1;
-      node.setAttribute('aria-hidden', 'true');
-      node.addEventListener('load', () => {
-        if (node !== view) return;
-        const root = node.contentDocument?.documentElement;
-        if (root?.localName !== 'svg') return;
-        svg = root;
-        node.classList.add('ready');
-        sync();
-      });
-      node.data = '/assets/physical-gym/' + shots[index].dataset.shot + '.svg?v=5';
-      view = node;
-      scene.prepend(node);
-    }
     if (!show || paused) {
-      svg?.pauseAnimations?.();
+      view?.pause();
       return;
     }
-    svg?.unpauseAnimations?.();
-    started = performance.now();
-    timer = setTimeout(() => select((index + 1) % shots.length), remaining);
+    scheduleNext(remaining);
+    if (!view) {
+      view = document.createElement('video');
+      view.muted = true;
+      view.playsInline = true;
+      view.disablePictureInPicture = true;
+      view.tabIndex = -1;
+      view.setAttribute('aria-hidden', 'true');
+      scene.querySelector('img').after(view);
+      loadPreview(view, shots[index].dataset.shot);
+    } else if (view.src && view.paused) {
+      view.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+    }
   }
   function select(i) {
     clearTimeout(timer);
     timer = 0;
     remaining = 8000;
-    view?.remove();
-    svg = view = null;
+    if (view) {
+      const previous = view;
+      view = null;
+      previous.pause();
+      previous.removeAttribute('src');
+      previous.load();
+      previous.remove();
+    }
     index = i;
     const shot = shots[i];
     scene.href = shot.href;
-    $('.pg-open img').src = shot.querySelector('img').src;
+    $('.pg-open img').src = shot.dataset.poster;
     $('.pg-caption').textContent = shot.textContent.trim() + ' · ' + shot.dataset.name + ' ↗';
     shots.forEach((el, n) => {
       if (n === i) el.setAttribute('aria-current', 'true');
